@@ -458,7 +458,7 @@ A continuación, se muestra el backlog priorizado de las preguntas generadas en 
 
 ### 8.1.5. Experiments Cards.
 
-Las siguientes tarjetas desarrollan las ocho preguntas impulsadas por creencias (H-01 a H-08), ordenadas según su prioridad en el Question Backlog. Las hipótesis, medidas, condiciones y métricas de cada tarjeta son las mismas que se detallan en las secciones 8.2.1 a 8.2.4, de modo que la planificación y el diseño del experimento sean consistentes entre sí.
+Las siguientes tarjetas desarrollan las ocho preguntas impulsadas por creencias (H-01 a H-08), ordenadas según su prioridad en el Question Backlog, más la pregunta exploratoria de prioridad 2, que se incluye porque su resultado calibra directamente el formulario SBAR evaluado en H-01. Las hipótesis, medidas, condiciones y métricas de cada tarjeta de hipótesis son las mismas que se detallan en las secciones 8.2.1 a 8.2.4, de modo que la planificación y el diseño del experimento sean consistentes entre sí.
 
 <table>
 <tr>
@@ -769,6 +769,45 @@ Las siguientes tarjetas desarrollan las ocho preguntas impulsadas por creencias 
 <tr>
     <td>Métrica</td>
     <td>M-06 Eficiencia de tareas móvil vs. web.</td>
+</tr>
+</table>
+
+<table>
+<tr>
+    <th>Elemento</th>
+    <th>Descripción</th>
+</tr>
+<tr>
+    <td>Pregunta</td>
+    <td>¿Los visitantes comprenderán qué problema resuelve NursePulse y encontrarán por su cuenta cómo solicitar información después de explorar la Landing Page?</td>
+</tr>
+<tr>
+    <td>Por qué</td>
+    <td>Valida el primer punto de contacto con visitantes y representantes institucionales, condición de BG-01.</td>
+</tr>
+<tr>
+    <td>Hipótesis</td>
+    <td>Creemos que al menos el 70 % de los visitantes explicará correctamente la finalidad de NursePulse y al menos el 80 % localizará sin ayuda la acción para solicitar información, evidenciado por ambas tasas de comprensión y localización.</td>
+</tr>
+<tr>
+    <td>Qué</td>
+    <td>Prototipo navegable de la Landing Page, evaluado con una pregunta abierta y una tarea de localización.</td>
+</tr>
+<tr>
+    <td>Medidas</td>
+    <td>Value Proposition Comprehension Rate (VPCR): visitantes que explican la finalidad y localizan la acción sobre visitantes observados.</td>
+</tr>
+<tr>
+    <td>Condiciones</td>
+    <td>A) Landing Page con propuesta de valor, funcionalidades y llamados a la acción destacados. B) Versión sin propuesta de valor ni llamados a la acción destacados.</td>
+</tr>
+<tr>
+    <td>Escala</td>
+    <td>Razón</td>
+</tr>
+<tr>
+    <td>Métrica</td>
+    <td>M-07 Comprensión de la propuesta de valor.</td>
 </tr>
 </table>
 
@@ -1352,7 +1391,7 @@ Entonces el sistema muestra el campo que requiere revisión sin descartar los de
 | Campo | Descripción |
 |---|---|
 | Story ID | TB-US-04 |
-| Epic | EP-11: Plataforma web y móvil |
+| Epic | EP-11: Plataforma y multiplataforma |
 | Prioridad | Alta |
 | Hipótesis relacionada | H-02, H-06 |
 | Métricas | M-02: VCR; M-06: MTE |
@@ -1636,7 +1675,7 @@ Entonces el sistema muestra el registro asociado, respetando los permisos existe
 | Campo | Descripción |
 |---|---|
 | Story ID | TB-US-10 |
-| Epic | EP-11: Plataforma web y móvil |
+| Epic | EP-11: Plataforma y multiplataforma |
 | Prioridad | Alta |
 | Hipótesis relacionada | H-01 a H-07 |
 | Métricas | M-01 a M-07 |
@@ -1730,7 +1769,7 @@ Entonces se registra el evento landing_cta_clicked, conforme al Tracking Plan
 | Campo | Descripción |
 |---|---|
 | Story ID | TB-US-12 |
-| Epic | EP-11: Plataforma y suscripciones |
+| Epic | EP-11: Plataforma y multiplataforma |
 | Prioridad | Media |
 | Hipótesis relacionada | H-08 |
 | Métrica | M-08: Scope Differentiation Rate |
