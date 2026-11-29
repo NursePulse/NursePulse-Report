@@ -1995,3 +1995,89 @@ La planificación evita incorporar funcionalidades sin relación con los objetiv
 Asimismo, incorpora como requisito transversal la disponibilidad de datos experimentales, indispensables para comprobar las hipótesis formuladas y sustentar decisiones posteriores.
 
 La implementación de estas historias permitirá preparar una nueva versión de NursePulse para su evaluación. Los resultados de las pruebas deberán utilizarse posteriormente para actualizar el Question Backlog y determinar qué mejoras mantener, modificar o descartar.
+
+## 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
+
+Esta sección documenta la implementación real de un subconjunto del To-Be Product Backlog definido en 8.3.2. A diferencia de las secciones anteriores, que son diseño, lo que sigue solo incluye historias efectivamente construidas, con su código, sus pruebas y su verificación funcional como evidencia — no se documenta como "implementado" ninguna historia que no tenga ese respaldo.
+
+### 8.3.3.1. To-Be Sprint Backlogs
+
+La propuesta de organización por Sprints de 8.3.2 planificaba tres sprints (Instrumentación y confiabilidad; Optimización de los registros clínicos; Seguimiento, alertas y experiencia institucional). La ejecución real no siguió esa secuencia completa: ante la falta de cualquier implementación sobre las 12 historias, el equipo priorizó construir primero evidencia real antes de seguir redactando el reporte, y se ejecutó un sprint combinado y parcial que tomó una historia del Sprint To-Be 1 y dos del Sprint To-Be 2.
+
+**Sprint ejecutado: TB-US-08, TB-US-01, TB-US-02**
+
+| Story ID | Título | Story Points | Repositorio | Estado |
+|---|---|---:|---|---|
+| TB-US-08 | Fortalecimiento de la trazabilidad de acciones clínicas | 8 | Backend | Completada, pendiente de merge (PR #16 → `deploy/render-docker`, bloqueado por check de CI) |
+| TB-US-01 | Autocompletar antecedentes clínicos en el traspaso SBAR | 5 | Frontend-Web | Completada y en `main` |
+| TB-US-02 | Verificación de completitud del formulario SBAR | 3 | Frontend-Web | Completada y en `main` |
+
+**Pendientes del Sprint To-Be 1:** TB-US-10 (registro de eventos para experimentación) y TB-US-07 (confirmación del cierre de alertas críticas) no se implementaron.
+
+**Pendientes del Sprint To-Be 2:** TB-US-03 (registro de signos vitales con observaciones) y TB-US-04 (estado de guardado en la aplicación móvil) no se implementaron.
+
+**Sprint To-Be 3 completo** (TB-US-05, TB-US-06, TB-US-09, TB-US-11, TB-US-12) permanece sin iniciar.
+
+En paralelo a este sprint, y fuera del To-Be Product Backlog, el equipo corrigió varios defectos funcionales reportados por una auditoría externa (por ejemplo, la ausencia total de un flujo de recuperación de contraseña en Web y Mobile, y enlaces inconsistentes en la Landing Page). Esas correcciones no son historias To-Be y no se documentan en esta sección como evidencia de ninguna de las 12 historias; se mencionan únicamente para que quede claro por qué hay commits en esos repositorios que no corresponden a ningún TB-US.
+
+### 8.3.3.2. Implemented To-Be Landing Page Evidence
+
+Ninguna historia To-Be relacionada con la Landing Page (TB-US-11: Comprensión y conversión de Landing Page) fue implementada durante este ciclo. Los cambios reales que sí se hicieron sobre la Landing Page en este periodo (unificar un enlace de demo inconsistente y corregir una inconsistencia de marca en los Términos de Servicio) provienen de la auditoría externa, no del diseño experimental de 8.3.1, por lo que no se documentan aquí.
+
+**Pendiente:** implementar TB-US-11 y registrar su evidencia en esta subsección.
+
+### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+
+#### TB-US-01: Autocompletar antecedentes clínicos en el traspaso SBAR
+
+**Implementación.** En `FrontendNursePulse/src/app/sbar/presentation/views/sbar-list/sbar-list.ts`, el método `onPatientChange(patientId)` se dispara al seleccionar un paciente en el formulario de nuevo traspaso SBAR. Si el campo "Antecedentes" está vacío, busca entre los traspasos ya cargados en el store (`store.transfers()`) el más reciente para ese paciente con contenido en `background`, y copia su texto al formulario, activando una señal `backgroundAutofilled` que muestra una leyenda explicativa. No se agregó ninguna llamada de red adicional: la búsqueda ocurre sobre datos que el componente ya tenía cargados desde `GET /api/v1/handovers/patients/{patientId}`.
+
+**Evidencia de ejecución.** Verificación manual en navegador (sesión `e2e.nurse`, backend y frontend corriendo en local): al seleccionar al paciente "Pepon pepon", que tenía un traspaso previo con antecedentes registrados, el campo se autocompletó con el texto de ese traspaso y apareció la leyenda "Autocompletado desde el traspaso más reciente de este paciente. Puedes editarlo antes de guardar."
+
+![Antecedentes autocompletados al seleccionar un paciente con traspaso previo](assets/chapter-8/tb-us-01-sbar-autofill.jpg)
+
+![Leyenda de autocompletado visible bajo el campo de Antecedentes](assets/chapter-8/tb-us-01-autofill-hint.jpg)
+
+**Cobertura de pruebas.** No se agregó una prueba unitaria automatizada específica para `onPatientChange`; la validación de este escenario es manual. La suite existente de Vitest (50 pruebas en 10 archivos) sigue pasando sin regresiones tras el cambio.
+
+#### TB-US-02: Verificación de completitud del formulario SBAR
+
+**Implementación.** El mismo componente agrega `fieldIncomplete(value)` (un campo se considera incompleto con menos de 8 caracteres, el mismo umbral que ya usaba `validateForm()` para bloquear el guardado, de modo que la indicación visual nunca contradice la regla real) y `formIncomplete()`, que evalúa las cuatro secciones S/B/A/R. La plantilla (`sbar-list.html`) muestra una insignia "PENDIENTE" junto a cada campo incompleto, un aviso "Completa los 4 campos (S, B, A, R) para habilitar el registro." y deshabilita el botón de guardar mientras `formIncomplete()` sea verdadero.
+
+**Evidencia de ejecución.** Con el formulario recién abierto (solo el campo de Antecedentes autocompletado por TB-US-01), se observan las insignias "PENDIENTE" en Situación, Evaluación y Recomendación, el aviso de completitud y el botón de guardar deshabilitado.
+
+![Insignias de campo pendiente, aviso de completitud y botón de guardar deshabilitado](assets/chapter-8/tb-us-02-completeness-badges.jpg)
+
+**Cobertura de pruebas.** Igual que TB-US-01, no se agregó una prueba unitaria automatizada dedicada; la verificación es manual.
+
+### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
+
+Ninguna historia To-Be de la aplicación móvil (TB-US-04: Visualización del estado de guardado en la aplicación móvil) fue implementada durante este ciclo. El único cambio real hecho sobre Mobile en este periodo (pantallas de recuperación de contraseña) corrige un defecto reportado por la auditoría externa, no corresponde al diseño experimental de 8.3.1, y por eso no se documenta aquí.
+
+**Pendiente:** implementar TB-US-04 y registrar su evidencia en esta subsección.
+
+### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
+
+#### TB-US-08: Fortalecimiento de la trazabilidad de acciones clínicas
+
+**Implementación.** Antes de este cambio, varios endpoints confiaban en un identificador de actor enviado por el cliente en el cuerpo de la petición (`nurseId` en el registro de signos vitales; `triggeredBy`, `attendedBy` y `closedBy` en alertas clínicas; un `performedBy` ya no utilizado en auditoría) en vez de derivarlo de la sesión autenticada — exactamente la brecha que describe el Escenario 1 de los criterios de aceptación de esta historia. Se siguió el patrón ya existente en los bounded contexts de `handover` y `clinicalevents`: los controladores (`VitalSignRecordsController`, `AlertsController`) ahora reciben un parámetro `Authentication authentication` de Spring Security y derivan el actor con `authentication.getName()` o, cuando se necesita el id numérico, `IamContextFacade.fetchUserIdByUsername(...)`. Los campos de actor correspondientes se eliminaron de los DTOs de entrada (`CreateVitalSignRecordResource`, `CreateAlertResource`, `CloseAlertResource`), y la clase `AttendAlertResource` se eliminó por completo al quedar sin uso.
+
+**Evidencia de ejecución.** Se registró un signo vital desde la interfaz web autenticado como `e2e.nurse` (id de usuario 1) y se consultó directamente la base de datos:
+
+```sql
+SELECT id, patient_id, nurse_id, heart_rate, created_at FROM vital_sign_records ORDER BY id DESC LIMIT 1;
+-- id | patient_id | nurse_id | heart_rate | created_at
+-- 6  | 1          | 1        | 80         | 2026-11-29 04:02:39
+```
+
+El `nurse_id` persistido coincide con el id del usuario autenticado por su token, no con un valor enviado por el cliente — el payload del frontend ya no incluye ningún campo de actor.
+
+![Listado de signos vitales tras registrar uno nuevo autenticado como e2e.nurse](assets/chapter-8/tb-us-08-vital-sign-recorded.jpg)
+
+**Cobertura de pruebas.** La prueba `AuditLogsControllerTest.shouldUseAuthenticatedUsernameInsteadOfClientSuppliedActor` verifica explícitamente este comportamiento para el bounded context de auditoría. La suite completa del backend (123 pruebas, JUnit 5 + Mockito + Cucumber) pasa sin fallos tras el cambio (`./mvnw test` → 0 failures, 0 errors en todos los módulos).
+
+**Estado de integración.** El cambio está en el Pull Request #16 (`fix/forgot-password-and-actor-attribution` → `deploy/render-docker`), sin conflictos de merge, pendiente de que corra el check `build-and-test` requerido por la rama protegida y de su revisión por el equipo.
+
+### 8.3.3.6. Team Collaboration Insights
+
+**Pendiente.** Esta subsección requiere evidencia real de coordinación del equipo durante el sprint (capturas de una reunión, un canal de chat o un tablero compartido). No se incluye contenido aquí porque esa evidencia no existe todavía; debe ser aportada por el equipo antes de completar esta sección.
