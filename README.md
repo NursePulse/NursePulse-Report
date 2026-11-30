@@ -750,17 +750,17 @@ Todas las sesiones con usuarios utilizarán **casos y pacientes sintéticos**, c
 
 **Datos mínimos que deben quedar registrados:** `case_id, actor_role, condition, attempted_action, confirmation, reason_present, permitted, state_before, state_after, audit_complete, expected, passed`.
 
-**Estado de implementación:** ver 8.3.3.3 y 8.3.3.5. Backend fusionado ([Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) → `deploy/render-docker`, 30/11/2026); [Frontend PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) sigue sin fusionar. **Ninguno está desplegado en producción todavía.**
+**Estado de implementación:** ver 8.3.3.3 y 8.3.3.5. Backend ([Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) → `deploy/render-docker`) y Frontend ([Frontend PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) → `main`) fusionados y **desplegados en producción el 30/11/2026** (Render y Vercel, verificado contra las URLs reales).
 
 | Nivel de evidencia | Estado |
 |---|---|
-| Implementación | Backend fusionado (PR #17); Frontend pendiente de merge (PR #6) |
+| Implementación | Fusionada y desplegada en producción (Backend PR #17, Frontend PR #6) |
 | Pruebas automatizadas | Ejecutadas: backend 140/140 (`mvn test`), frontend 74/74 (`npm test`) |
 | Prueba E2E local (datos sintéticos) | Ejecutada: TC-07-01, TC-07-02 y TC-07-03 superados en local |
-| Prueba en producción | Pendiente (requiere merge y despliegue) |
+| Prueba en producción | Despliegue confirmado; prueba funcional pendiente de cuentas sintéticas verificadas por correo (Brevo) |
 | Validación con participantes | No realizada: no demuestra usabilidad ni la tasa de cierre indebido con usuarios |
 
-**Evidencias y registros:** [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md) (capturas del diálogo, cancelación, cierre y auditoría en local). Falta la hoja de ejecuciones con participantes y la repetición en producción.
+**Evidencias y registros:** [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md) (capturas del diálogo, cancelación, cierre y auditoría en local). Falta la hoja de ejecuciones con participantes y la repetición en producción con cuentas reales.
 
 **Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
 
@@ -795,14 +795,14 @@ Todas las sesiones con usuarios utilizarán **casos y pacientes sintéticos**, c
 
 **Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, condition, question_id, answer_correct, duration_s; api_case_id, authenticated_actor, payload_actor, persisted_actor, passed`.
 
-**Estado de implementación:** **Fusionado.** La atribución del actor desde la sesión está en [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) (signos vitales, alertas, auditoría) y, para el flujo de alertas, [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) añade verificación del usuario en IAM, rechazo de actores enviados por el cliente y auditoría transaccional. Ambos se reconciliaron y fusionaron en `deploy/render-docker` el 30/11/2026. **Pendiente únicamente el despliegue en Render.**
+**Estado de implementación:** **Fusionado.** La atribución del actor desde la sesión está en [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) (signos vitales, alertas, auditoría) y, para el flujo de alertas, [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) añade verificación del usuario en IAM, rechazo de actores enviados por el cliente y auditoría transaccional. Ambos se reconciliaron y fusionaron en `deploy/render-docker` el 30/11/2026. **Desplegado en Render**, verificado el mismo día contra `/v3/api-docs` de `backend-nursepulse-qfct.onrender.com`: ya no existe el esquema `AttendAlertResource`, `/attend` ya no exige cuerpo y existen `ForgotPasswordRequest`/`ResetPasswordRequest`. Falta solo la prueba funcional en producción con cuentas sintéticas verificadas por correo.
 
 | Nivel de evidencia | Estado |
 |---|---|
-| Implementación | Fusionada en `deploy/render-docker` (PR #16 + PR #17, reconciliados sin perder funcionalidades de ninguno) |
+| Implementación | Fusionada y desplegada en producción (PR #16 + PR #17, reconciliados sin perder funcionalidades de ninguno) |
 | Pruebas automatizadas | Árbol reconciliado #16 + #17: 140/140, incluidos los casos de falsificación de actor y de permisos (verificado en CI) |
 | Prueba E2E/API local | Ejecutada: TC-08-01, TC-08-02 y TC-08-03 superados en local |
-| Prueba en producción | Pendiente |
+| Prueba en producción | Despliegue confirmado; prueba funcional pendiente de cuentas sintéticas verificadas por correo (Brevo) |
 | Validación con participantes (TAR, M-04) | No realizada: no hay respuestas de coordinadores ni cálculo de TAR |
 
 **Evidencias y registros:** `assets/chapter-8/tb-us-08-vital-sign-recorded.jpg`; [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md); [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16); [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17). Faltan respuestas de coordinadores y el cálculo del TAR.
@@ -2220,8 +2220,8 @@ La propuesta de organización por Sprints de 8.3.2 planificaba tres sprints (Ins
 
 | Story ID | Título | Story Points | Repositorio | Estado |
 |---|---|---:|---|---|
-| TB-US-08 | Fortalecimiento de la trazabilidad de acciones clínicas | 8 | Backend | Implementada en PR #16 y reforzada para alertas en PR #17; **ambos fusionados en `deploy/render-docker`** (30/11/2026); pendiente de despliegue |
-| TB-US-07 | Confirmación del cierre de alertas críticas | 5 | Backend + Frontend-Web | Backend fusionado (PR #17); PR #6 (web) con CI aprobado, pendiente de merge, despliegue y prueba en producción |
+| TB-US-08 | Fortalecimiento de la trazabilidad de acciones clínicas | 8 | Backend | Implementada en PR #16 y reforzada para alertas en PR #17; ambos fusionados y **desplegados en producción** (30/11/2026); falta la prueba funcional con cuentas sintéticas |
+| TB-US-07 | Confirmación del cierre de alertas críticas | 5 | Backend + Frontend-Web | Backend (PR #17) y Frontend-Web (PR #6) fusionados y **desplegados en producción** (30/11/2026); falta la prueba funcional con cuentas sintéticas |
 | TB-US-01 | Autocompletar antecedentes clínicos en el traspaso SBAR | 5 | Frontend-Web | Completada y en `main` |
 | TB-US-02 | Verificación de completitud del formulario SBAR | 3 | Frontend-Web | Completada y en `main` |
 
@@ -2265,7 +2265,7 @@ Ninguna historia To-Be relacionada con la Landing Page (TB-US-11: Comprensión y
 
 #### TB-US-07: Confirmación del cierre de alertas críticas (Frontend-Web)
 
-**Estado.** [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) y [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) ya se fusionaron en `deploy/render-docker` (30/11/2026), reconciliados sin perder funcionalidad de ninguno de los dos (140/140 pruebas). [Frontend PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) → `main`, CI aprobado (`npm test` 74/74, `npm run build` correcto), **sigue sin fusionar**: no debe integrarse hasta que el backend ya fusionado esté desplegado en Render.
+**Estado.** [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) y [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) se fusionaron en `deploy/render-docker` (30/11/2026), reconciliados sin perder funcionalidad de ninguno de los dos (140/140 pruebas), y ya están desplegados en Render. [Frontend PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) → `main`, CI aprobado (`npm test` 74/74, `npm run build` correcto), **fusionado y desplegado en Vercel el mismo día**. Verificado contra las URLs reales de producción: el backend ya no expone `AttendAlertResource` y el bundle del frontend ya incluye la ruta `/reset-password` y el envío de `attend` sin cuerpo.
 
 **Defecto de partida.** El frontend desplegado enviaba `PATCH /alerts/{id}/attend` con cuerpo `null` y sin `Content-Type`. El backend desplegado respondía 500 y la interfaz mostraba "No se pudo actualizar la alerta". Se reprodujo en local con las versiones desplegadas (captura en [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md)).
 
@@ -2307,11 +2307,11 @@ El `nurse_id` persistido coincide con el id del usuario autenticado por su token
 
 **Cobertura de pruebas.** La prueba `AuditLogsControllerTest.shouldUseAuthenticatedUsernameInsteadOfClientSuppliedActor` verifica explícitamente este comportamiento para el bounded context de auditoría. La suite completa del backend del PR #16 pasa sin fallos: **121 pruebas**, 0 fallos y 0 errores, verificado el 30/11/2026 ejecutando `mvn test` sobre `fae456b` con JDK 26. Una versión anterior de este informe indicaba 123.
 
-**Estado de integración.** [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) (`fix/forgot-password-and-actor-attribution` → `deploy/render-docker`) se fusionó el 30/11/2026, después de reconciliarlo con [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) (fusionado primero, el mismo día). Los conflictos entre ambos (`AlertsController` y los tres *assemblers* de alertas) se resolvieron conservando la versión del PR #17 para el flujo de alertas, sin perder ningún cambio propio del PR #16 (recuperación de contraseña, Brevo, signos vitales, audit logs). El árbol reconciliado pasa 140/140 pruebas (verificado tanto en CI como localmente). Ambos ya están en `deploy/render-docker`; falta el despliegue en Render.
+**Estado de integración.** [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) (`fix/forgot-password-and-actor-attribution` → `deploy/render-docker`) se fusionó el 30/11/2026, después de reconciliarlo con [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) (fusionado primero, el mismo día). Los conflictos entre ambos (`AlertsController` y los tres *assemblers* de alertas) se resolvieron conservando la versión del PR #17 para el flujo de alertas, sin perder ningún cambio propio del PR #16 (recuperación de contraseña, Brevo, signos vitales, audit logs). El árbol reconciliado pasa 140/140 pruebas (verificado tanto en CI como localmente). Ambos ya están en `deploy/render-docker` y **desplegados en Render** (verificado el 30/11/2026 contra el contrato real de la API en producción).
 
 #### TB-US-07 y TB-US-08: atención y cierre seguro de alertas con auditoría transaccional
 
-**Estado.** [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) (`fix/alerts-authenticated-attend-close` → `deploy/render-docker`), CI aprobado (`mvn test` 140/140, `mvn package` correcto), **fusionado el 30/11/2026**. Pendiente únicamente el despliegue en Render.
+**Estado.** [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) (`fix/alerts-authenticated-attend-close` → `deploy/render-docker`), CI aprobado (`mvn test` 140/140, `mvn package` correcto), **fusionado y desplegado en Render el 30/11/2026** (verificado contra `/v3/api-docs` en producción).
 
 **Causa raíz corregida.** El backend desplegado exigía `attendedBy`, `closedBy` y `triggeredBy` en el cuerpo, mientras que el frontend ya no los enviaba: atender devolvía 500, cerrar 400 y crear alerta 400. Además, el contrato anterior permitía **falsificar el actor** (`{"attendedBy":"otro.usuario"}` se guardaba tal cual).
 

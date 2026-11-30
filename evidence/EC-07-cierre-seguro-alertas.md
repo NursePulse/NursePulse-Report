@@ -1,7 +1,7 @@
 # Evidencia EC-07 · TB-US-07 · TB-US-08: Attend y cierre seguro de alertas clínicas
 
 > Documento de evidencia técnica (30/11/2026). **Todos los datos son sintéticos**: los usuarios `nurse.synthetic` y `doctor.synthetic`, el "Paciente Sintetico" y las alertas se crearon en una base H2 local, no en producción.
-> Las capturas se tomaron con las aplicaciones ejecutándose **en local**. La verificación en producción (Vercel + Render) sigue **pendiente** hasta que se fusionen y desplieguen los PR.
+> Las capturas de la sección 4 se tomaron con las aplicaciones ejecutándose **en local**. **Actualización (30/11/2026):** los PR #16, #17 (Backend) y #6 (Frontend) ya se fusionaron y desplegaron en producción (Render y Vercel), verificado contra el contrato real de la API y el bundle publicado. Falta repetir el procedimiento funcional en producción con cuentas sintéticas verificadas por correo (Brevo); las capturas de esta sección siguen siendo de local.
 
 ## 1. Versiones analizadas
 
@@ -9,6 +9,8 @@
 |---|---|---|
 | Frontend (Vercel, `application-web-nurse-pulse.vercel.app`) | `main` @ `43ac3b7` | El bundle publicado (`main-UVWUEWRS.js`) contiene `acknowledge(n){return this.http.patch(`${this.baseUrl}/${n}/attend`,null)}` y las rutas `forgot-password`/`reset-password`, que solo existen en `43ac3b7`. |
 | Backend (Render, `backend-nursepulse-qfct.onrender.com`) | `deploy/render-docker` @ `2a73581` | `/v3/api-docs` publica `AttendAlertResource{attendedBy*}`, `CloseAlertResource{closedBy*, resolutionNotes*}`, `verify-email` y no tiene `forgot-password`. Esto coincide con `deploy/render-docker` y no con `main` ni con el PR #16. |
+
+> Esta tabla describe lo que estaba desplegado **al iniciar este análisis**. Desde el 30/11/2026, Render y Vercel ya sirven la versión corregida (ver la nota de actualización al inicio de este documento); se deja esta tabla sin modificar porque documenta la causa raíz original.
 
 ## 2. Error original y causa raíz
 
@@ -96,6 +98,6 @@ Ninguna prueba local se presenta como prueba de producción.
 
 ## 7. Pendiente
 
-1. **Actualizado (30/11/2026):** los PR backend #17 y #16 ya se fusionaron en `deploy/render-docker`, en ese orden, reconciliados sin perder funcionalidad de ninguno (140/140 pruebas, verificado en CI). Falta desplegar ese backend en Render, y después integrar el PR frontend #6 en `main` y esperar el despliegue de Vercel.
+1. **Actualizado (30/11/2026):** los PR backend #17 y #16 (reconciliados, 140/140 pruebas) y el PR frontend #6 ya se fusionaron **y desplegaron en producción** (Render y Vercel), verificado contra las URLs reales. Falta únicamente confirmar la configuración de Brevo creando una cuenta sintética verificada por correo en producción.
 2. Repetir en producción el procedimiento de la sección 4 con cuentas de prueba y guardar las capturas.
 3. Las métricas experimentales de EC-07 (tasa de cierre indebido con participantes) y el TAR de EC-08 siguen **pendientes de medición** (sección 8.4).
