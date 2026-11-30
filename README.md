@@ -1017,8 +1017,8 @@ Para cada tarjeta, el equipo debe preparar:
 | EC-04 | TB-US-04 | Pendiente | Sin evidencia To-Be | No documentados | Feedback de guardado + prueba móvil/web |
 | EC-05 | TB-US-05 | Pendiente | Sin evidencia To-Be | No documentados | Vista integrada + tareas cronometradas |
 | EC-06 | TB-US-06 | Pendiente | Sin evidencia To-Be | No documentados | Filtros y jerarquía + comparación A/B |
-| EC-07 | TB-US-07 | En PR: backend #17 + web #6 (CI aprobado, sin desplegar) | Pruebas automatizadas y E2E local con capturas | No documentados | Merge, despliegue, prueba en producción y sesiones con participantes |
-| EC-08 | TB-US-08 | En PR: backend #16 + #17 (CI aprobado, sin desplegar) | Captura de signos vitales; pruebas de falsificación/permisos (auto y local) | No documentados | Merge, despliegue, prueba en producción + cuestionario TAR |
+| EC-07 | TB-US-07 | Fusionado y desplegado: backend #17 + web #6 (30/11/2026) | Pruebas automatizadas y E2E local con capturas | No documentados | Prueba en producción con cuentas sintéticas y sesiones con participantes |
+| EC-08 | TB-US-08 | Fusionado y desplegado: backend #16 + #17 (30/11/2026) | Captura de signos vitales; pruebas de falsificación/permisos (auto y local) | No documentados | Prueba en producción con cuentas sintéticas + cuestionario TAR |
 | EC-09 | TB-US-09 | Pendiente | Sin evidencia To-Be | No documentados | Dashboard y tiempos de consulta |
 | EC-10 | TB-US-10 | Pendiente | Sin analítica de producto documentada | No documentados | Instrumentar y probar eventos 8.2.8 |
 | EC-11 | TB-US-11 | Pendiente | Solo correcciones de auditoría externa | No documentados | Variante To-Be y test comprensión/CTA |
