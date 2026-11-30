@@ -458,359 +458,555 @@ A continuación, se muestra el backlog priorizado de las preguntas generadas en 
 
 ### 8.1.5. Experiments Cards.
 
-Las siguientes tarjetas desarrollan las ocho preguntas impulsadas por creencias (H-01 a H-08), ordenadas según su prioridad en el Question Backlog, más la pregunta exploratoria de prioridad 2, que se incluye porque su resultado calibra directamente el formulario SBAR evaluado en H-01. Las hipótesis, medidas, condiciones y métricas de cada tarjeta de hipótesis son las mismas que se detallan en las secciones 8.2.1 a 8.2.4, de modo que la planificación y el diseño del experimento sean consistentes entre sí.
+En esta sección se presentan las tarjetas de experimentación de NursePulse, derivadas del *Question Backlog* de la sección 8.1.4 y relacionadas con las hipótesis H-01 a H-08 definidas en la sección 8.2. Cada tarjeta establece la pregunta de investigación, su fundamento, el procedimiento de evaluación, las condiciones de comparación y los datos necesarios para interpretar los resultados. Las tarjetas se vinculan con las historias de usuario To-Be de las secciones 8.3.1 y 8.3.2 para mantener la trazabilidad entre investigación, desarrollo y evaluación.
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿El personal de enfermería cardiovascular comunicará información más completa durante un cambio de turno si usa un formulario digital estructurado con SBAR que si usa un mensaje no estructurado?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Valida el diferenciador principal del producto frente a la comunicación no estructurada actual, condición de BG-02.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que, al usar el formulario SBAR de NursePulse, el personal de enfermería omitirá menos elementos relevantes del traspaso porque el formulario exige completar situación, antecedentes, evaluación y recomendación, evidenciado por una tasa de omisión al menos 15 puntos porcentuales menor que con un mensaje libre.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Prototipo funcional del formulario SBAR de NursePulse, evaluado con traspasos simulados.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>SBAR Omission Rate (SOR): elementos relevantes omitidos sobre elementos relevantes del escenario.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Traspaso con el formulario SBAR de NursePulse. B) Traspaso con mensaje libre, como se hace hoy.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-01 Tasa de omisión SBAR.</td>
-</tr>
-</table>
+Se incluyen doce tarjetas vinculadas con las historias `TB-US-01` a `TB-US-12`, además de una tarjeta exploratoria sobre los elementos indispensables del traspaso SBAR. Las mediciones asociadas a H-01 a H-08 conservan los criterios especificados en 8.2; las métricas adicionales se presentan como indicadores operativos que deben evaluarse antes de formular conclusiones. La implementación de una funcionalidad no demuestra, por sí sola, el cumplimiento de la hipótesis experimental.
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿Qué elementos del traspaso SBAR considera el personal de enfermería realmente indispensables, quién los usa en el turno siguiente, en qué situaciones los omitiría si tuviera prisa y por qué los priorizaría sobre el resto del formulario?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Permite calibrar qué campos del formulario SBAR deben mantenerse obligatorios antes de medir su efectividad frente al mensaje libre.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Pregunta exploratoria: no cuenta con una hipótesis formulada en esta etapa, su resultado alimentará el diseño del formulario SBAR evaluado en H-01.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Entrevista semiestructurada con personal de enfermería sobre el contenido del formulario SBAR.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Elementos señalados como indispensables; elementos señalados como prescindibles bajo presión de tiempo.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>Entrevista individual con un guion de preguntas abiertas sobre cada componente del formulario SBAR.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Nominal</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>No aplica (resultado cualitativo).</td>
-</tr>
-</table>
+#### Enfoque experimental y criterios de evidencia
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿Los profesionales clínicos podrán identificar quién realizó una acción, cuándo y sobre qué registro al revisar el historial y la auditoría de NursePulse?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Sostiene la propuesta de trazabilidad completa definida en BG-05.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que al menos el 85 % de las respuestas sobre responsable, fecha, hora y registro involucrado serán correctas porque cada registro muestra esos datos, evidenciado por una tasa de respuestas correctas igual o superior al 85 %.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Cuestionario de escenario sobre el historial y la auditoría de NursePulse.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Traceability Accuracy Rate (TAR): respuestas correctas sobre respuestas totales.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Revisión del historial y la auditoría de NursePulse (responsable, fecha y hora visibles). B) Revisión de registros sin esos datos.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-04 Tasa de respuestas correctas de trazabilidad.</td>
-</tr>
-</table>
+Una *Experiment Card* define **qué preguntar, por qué importa, cómo probarlo y qué datos usar para decidir**. Una *To-Be User Story* define **qué función se debe construir**. Un test de software prueba **que el comportamiento funciona**; un experimento con participantes y datos comparables evalúa **si produce la mejora esperada**. Una captura de pantalla no reemplaza la medición ni un criterio de éxito.
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿Los médicos especialistas cardiovasculares localizarán más rápido la información reciente de un paciente con una vista resumida de evolución que con datos distribuidos en secciones separadas?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Valida la reducción de 30 % en el tiempo de búsqueda de información clínica definida en BG-03.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que el tiempo medio para localizar la información solicitada será al menos 30 % menor con la vista de seguimiento del paciente de NursePulse que con una vista donde los datos están separados, sin aumentar las respuestas incorrectas, evidenciado por una reducción del tiempo medio de localización de 30 % o más.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Prototipo de la vista de seguimiento del paciente, evaluado con tareas de búsqueda cronometradas.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Clinical Information Retrieval Time (CIRT): reducción porcentual del tiempo de localización frente al control.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Consulta mediante la vista de seguimiento de NursePulse. B) Consulta con los mismos datos distribuidos en secciones separadas.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-03 Tiempo de localización de información.</td>
-</tr>
-</table>
+**Estados de implementación y validación:**
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿El personal de enfermería completará correctamente el registro de signos vitales en NursePulse, sin omitir campos esenciales, en escenarios simulados de atención?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Confirma la viabilidad de reemplazar el registro físico de signos vitales, condición de BG-03 y BG-04.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que al menos el 90 % de los registros de signos vitales se completarán correctamente a la primera, con una omisión de campos esenciales de 5 % o menos, porque el formulario muestra el rango válido de cada medición, evidenciado por una tasa de finalización correcta igual o superior al 90 %.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Prototipo funcional del formulario de signos vitales, evaluado con mediciones de escenarios simulados.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Vital Signs Completion Rate (VCR): registros correctos a la primera sobre registros intentados.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Registro en el formulario digital de NursePulse. B) Registro en el formato físico o en planilla que se usa actualmente.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-02 Tasa de finalización correcta de signos vitales.</td>
-</tr>
-</table>
+- **Implementado/documentado:** código y evidencia funcional consignados en 8.3.3; no implica resultado experimental.
+- **En PR:** código en revisión, sin asumir que está integrado/desplegado.
+- **Pendiente:** la historia To-Be no cuenta con implementación demostrada en 8.3.3.
+- **Sin resultados:** no se encontraron registros A/B con datos individuales suficientes para calcular las métricas y concluir las hipótesis.
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿Los usuarios clínicos reconocerán más rápido la alerta que requiere atención prioritaria si la lista de alertas tiene jerarquía visual (severidad, estado y filtros) que si se presenta sin priorización?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Valida que la jerarquía visual de alertas acelere el reconocimiento de eventos que requieren atención inmediata.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que el tiempo para identificar la alerta de mayor prioridad será al menos 30 % menor con la jerarquía visual de NursePulse, con una identificación correcta de al menos 90 %, evidenciado por la reducción del tiempo de reconocimiento y la tasa de acierto.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Prototipo de la lista de alertas con severidad, estado y filtros visuales.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Priority Alert Recognition Time (PART): tiempo hasta la primera selección y tasa de acierto.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Lista de alertas con jerarquía visual. B) Lista de alertas plana, sin priorización visual.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-05 Tiempo y acierto en reconocimiento de alertas.</td>
-</tr>
-</table>
+Todas las sesiones con usuarios utilizarán **casos y pacientes sintéticos**, consentimiento cuando se trate de entrevistas o grabaciones, y participantes anónimos. El rol y el contexto deberán delimitarse antes de recoger datos. Se alternará el orden A/B para limitar el aprendizaje; para hipótesis de tiempo es preferible que cada participante realice ambas condiciones con casos equivalentes. No se presentarán registros simulados como datos empíricos.
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿Los representantes de instituciones de salud entenderán que NursePulse es una herramienta complementaria, y no un reemplazo de su sistema hospitalario, y mostrarán interés en evaluarla?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Determina si existe una adopción institucional viable, condición necesaria para cumplir BG-02.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que al menos el 70 % de los representantes institucionales entrevistados diferenciará correctamente el alcance de NursePulse frente a un HIS o EHR, y que al menos 3 instituciones mostrarán interés en evaluarlo en un escenario definido, evidenciado por ambas condiciones.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Entrevista guiada y escenario de evaluación institucional con representantes de instituciones de salud.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Scope Differentiation Rate (SDR): representantes que diferencian el alcance sobre entrevistados; número de instituciones interesadas.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Presentación de NursePulse como herramienta complementaria. B) Presentación genérica de una plataforma de gestión clínica.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-08 Diferenciación de alcance e interés institucional.</td>
-</tr>
-</table>
+#### Matriz de trazabilidad entre Experiment Cards, hipótesis e historias To-Be
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿El personal de enfermería realizará tareas de registro y consulta cerca del paciente con la aplicación móvil al menos igual de bien, y más rápido, que con la aplicación web en una estación de trabajo?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Justifica mantener una aplicación móvil nativa, propuesta de valor de BG-04.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que la aplicación móvil logrará una tasa de finalización de tareas no inferior a la de la web (margen de 10 puntos porcentuales) y un tiempo al menos 20 % menor, sin más errores, evidenciado por ambas medidas en el mismo conjunto de tareas.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Prototipo de la aplicación móvil, evaluado con el mismo guion de tareas que la aplicación web.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Mobile Task Efficiency (MTE): tasa de finalización y tiempo por tarea en móvil frente a web.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Tareas realizadas con la aplicación móvil. B) Mismas tareas realizadas con la aplicación web en una estación de trabajo.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-06 Eficiencia de tareas móvil vs. web.</td>
-</tr>
-</table>
+| Experiment Card | Question Backlog (prioridad) | Hipótesis del apartado 8.2 | To-Be User Story | Medida verificable | Origen |
+|---|---:|---|---|---|---|
+| EC-01 Autocompletado SBAR | 1 y 2 | H-01 (medida secundaria) | TB-US-01 | Tiempo y discrepancias de antecedentes | Subexperimento To-Be |
+| EC-02 Completitud SBAR | 1 | H-01 | TB-US-02 | M-01, omisiones (pp) | Tarjeta original H-01 |
+| EC-03 Signos vitales y observaciones | 5 | H-02 | TB-US-03 | M-02, correctos y omisiones | Tarjeta original H-02 ampliada |
+| EC-04 Registro móvil y feedback | 10 | H-06; H-02 | TB-US-04 | M-06, finalización/tiempo/errores | Tarjeta original H-06 ampliada |
+| EC-05 Evolución integrada | 4 y 6 | H-03 | TB-US-05 | M-03, tiempo y exactitud | Tarjeta original H-03 |
+| EC-06 Alertas priorizadas | 7 | H-05 | TB-US-06 | M-05, tiempo y acierto | Tarjeta original H-05 |
+| EC-07 Cierre de alertas críticas | 7 | H-05 (vínculo, no validación directa) | TB-US-07 | Cierres indebidos y auditoría | Subexperimento To-Be |
+| EC-08 Trazabilidad confiable | 3 y 9 | H-04 | TB-US-08 | M-04, respuestas correctas; seguridad | Tarjeta original H-04 ampliada |
+| EC-09 Dashboard de pendientes | 4 y 7 | H-03; H-05 | TB-US-09 | Tiempo de consulta y exactitud | Subexperimento To-Be |
+| EC-10 Instrumentación | Transversal | H-01 a H-07 (habilitadora) | TB-US-10 | Eventos esperados vs observados | Evaluación técnica To-Be |
+| EC-11 Landing Page | 13 | H-07 | TB-US-11 | M-07, comprensión y CTA | Tarjeta original H-07 |
+| EC-12 Alcance institucional | 8 y 15 | H-08 | TB-US-12 | M-08, comprensión e interés | Tarjeta original H-08 |
+| EC-EX-01 Entrevista SBAR | 2 | Exploratoria, sin H cuantitativa | Apoya TB-US-01 y TB-US-02 | Frecuencia de menciones/categorías | Tarjeta exploratoria original |
 
-<table>
-<tr>
-    <th>Elemento</th>
-    <th>Descripción</th>
-</tr>
-<tr>
-    <td>Pregunta</td>
-    <td>¿Los visitantes comprenderán qué problema resuelve NursePulse y encontrarán por su cuenta cómo solicitar información después de explorar la Landing Page?</td>
-</tr>
-<tr>
-    <td>Por qué</td>
-    <td>Valida el primer punto de contacto con visitantes y representantes institucionales, condición de BG-01.</td>
-</tr>
-<tr>
-    <td>Hipótesis</td>
-    <td>Creemos que al menos el 70 % de los visitantes explicará correctamente la finalidad de NursePulse y al menos el 80 % localizará sin ayuda la acción para solicitar información, evidenciado por ambas tasas de comprensión y localización.</td>
-</tr>
-<tr>
-    <td>Qué</td>
-    <td>Prototipo navegable de la Landing Page, evaluado con una pregunta abierta y una tarea de localización.</td>
-</tr>
-<tr>
-    <td>Medidas</td>
-    <td>Value Proposition Comprehension Rate (VPCR): visitantes que explican la finalidad y localizan la acción sobre visitantes observados.</td>
-</tr>
-<tr>
-    <td>Condiciones</td>
-    <td>A) Landing Page con propuesta de valor, funcionalidades y llamados a la acción destacados. B) Versión sin propuesta de valor ni llamados a la acción destacados.</td>
-</tr>
-<tr>
-    <td>Escala</td>
-    <td>Razón</td>
-</tr>
-<tr>
-    <td>Métrica</td>
-    <td>M-07 Comprensión de la propuesta de valor.</td>
-</tr>
-</table>
 
+**Criterio de interpretación:** los valores porcentuales tomados del capítulo VIII son **objetivos previos a la prueba, no resultados obtenidos**. Si se emplean pruebas de significación o intervalos, deben calcularse a partir del número real de participantes, unidades independientes, condiciones y datos. No es válido afirmar una hipótesis nula como «demostrada» únicamente porque una muestra pequeña no superó el umbral. Una mejora observada con evidencia insuficiente se informa como **inconclusa**.
+
+---
+
+#### EC-01. Autocompletado de antecedentes SBAR
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | TB-US-01 y hallazgo de redigitación; vinculada a H-01 y BG-02. |
+| **Historia asociada** | **TB-US-01** |
+| **Hipótesis vinculada** | H-01 (apoyo; subpregunta de eficiencia) |
+| **Métrica** | M-01 (principal de H-01); tiempo y exactitud como medidas complementarias propuestas |
+| **Pregunta experimental** | ¿El autocompletado de antecedentes desde el último traspaso del paciente disminuye el tiempo y la redigitación sin introducir datos incorrectos? |
+| **Por qué (belief)** | Reutilizar antecedentes existentes puede reducir esfuerzo, pero también puede arrastrar información desactualizada. |
+| **H1 / resultado esperado** | El autocompletado reducirá el tiempo de preparación de antecedentes frente al ingreso manual, sin incrementar las discrepancias con el caso clínico sintético. |
+| **H0 / alternativa de no mejora** | No se observa reducción de tiempo, o aparecen más discrepancias en el contenido recuperado. |
+| **Participantes y datos** | Profesionales de enfermería; escenarios sintéticos con un traspaso previo y un nuevo turno. |
+| **Condición A (To-Be / experimental)** | NursePulse con autocompletado visible y editable. |
+| **Condición B (As-Is / control)** | Formulario SBAR con el mismo caso y los antecedentes ingresados manualmente; contrabalancear el orden. |
+| **Fórmula de cálculo** | Reducción de tiempo (%) = (tiempo medio B − tiempo medio A) / tiempo medio B × 100. Discrepancias (%) = respuestas con hechos erróneos / hechos evaluables × 100. |
+| **Criterio de decisión** | **Indicador complementario sin umbral definido en 8.2:** menor tiempo en A y ninguna mayor discrepancia que B. Este indicador **no valida por sí solo** la reducción de omisiones de 15 pp de H-01. |
+| **Muestra prevista** | Usar el grupo y los escenarios de la prueba SBAR H-01; número de participantes por aprobar. Mantener cada traspaso como unidad de análisis. |
+| **Tipo de experimento** | Subexperimento de eficiencia para TB-US-01; complementa la evaluación de completitud SBAR de H-01. |
+
+**Procedimiento reproducible**
+
+1. Preparar pares de escenarios equivalentes con antecedentes previamente guardados.
+2. Dar la tarea de crear un nuevo SBAR y registrar inicio/fin.
+3. Comparar el contenido con una lista de hechos correctos del escenario.
+4. Registrar cuándo el participante revisa, acepta o corrige el autocompletado.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, condition, order, duration_s, facts_expected, facts_incorrect, corrections_count, completed, notes`.
+
+**Estado de implementación:** **Documentada en frontend `main`**; existe captura de autocompletado. **No hay resultado comparativo ni prueba unitaria específica documentada.**
+
+**Evidencias y registros necesarios:** `assets/chapter-8/tb-us-01-sbar-autofill.jpg` y `tb-us-01-autofill-hint.jpg`; falta hoja de tiempos, checklist clínico y consentimiento/registro de sesión.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-02. Completitud del traspaso SBAR frente a texto libre
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 1; tarjeta original H-01; BG-02; TB-US-02. |
+| **Historia asociada** | **TB-US-02** |
+| **Hipótesis vinculada** | H-01 |
+| **Métrica** | M-01 — SBAR Omission Rate (SOR) |
+| **Pregunta experimental** | ¿El personal de enfermería comunica información más completa utilizando el formulario SBAR de NursePulse que mediante texto libre? |
+| **Por qué (belief)** | La estructura Situation–Background–Assessment–Recommendation ayuda a no omitir elementos relevantes. |
+| **H1 / resultado esperado** | La tasa de omisiones con SBAR será al menos **15 puntos porcentuales menor** que con mensaje libre. |
+| **H0 / alternativa de no mejora** | La diferencia de omisión es inferior al objetivo de 15 pp, o la evidencia no permite demostrar la mejora. |
+| **Participantes y datos** | Personal de enfermería; traspasos de escenarios clínicos sintéticos. |
+| **Condición A (To-Be / experimental)** | Formulario SBAR en NursePulse, con indicadores de completitud y guardado controlado. |
+| **Condición B (As-Is / control)** | Mensaje libre no estructurado con el mismo contenido clínico esperado. |
+| **Fórmula de cálculo** | SOR (%) = elementos esperados omitidos / elementos clínicos esperados × 100. Diferencia (pp) = SOR_B − SOR_A. |
+| **Criterio de decisión** | **Meta original:** al menos 15 pp de reducción. Indicador adicional: ninguna omisión crítica en el conjunto observado; criterio de seguridad propuesto, no dato observado. |
+| **Muestra prevista** | 8.2.5 propone 121 elementos evaluados por condición (~15 traspasos de ocho elementos), pero deben analizarse los traspasos/participantes como unidades agrupadas, no los elementos como 121 observaciones independientes. |
+| **Tipo de experimento** | Conserva y precisa la tarjeta cuantitativa original del traspaso SBAR. |
+
+**Procedimiento reproducible**
+
+1. Definir antes de la prueba la lista de elementos clínicos esperados por escenario.
+2. Presentar escenarios equivalentes en orden alternado.
+3. Solicitar los traspasos A y B; no indicar al participante cuáles son los elementos puntuables.
+4. Dos evaluadores, cuando sea posible, puntúan omisiones usando la misma lista.
+5. Calcular la tasa por traspaso y comparar condiciones.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, handoff_id, scenario_id, condition, order, expected_items, omitted_items, critical_omissions, duration_s, evaluator_id`.
+
+**Estado de implementación:** **Documentada en frontend `main`**: avisos «PENDIENTE» y botón bloqueado si hay campos incompletos. **No existe registro de comparación experimental A/B.**
+
+**Evidencias y registros necesarios:** `assets/chapter-8/tb-us-02-completeness-badges.jpg`; faltan traspasos A/B, checklist de omisiones y cálculo de M-01. No equiparar «campo lleno» con «contenido clínicamente correcto».
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-03. Registro correcto de signos vitales y observaciones
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 5; tarjeta original H-02; TB-US-03. |
+| **Historia asociada** | **TB-US-03** |
+| **Hipótesis vinculada** | H-02 |
+| **Métrica** | M-02 — Vital Signs Completion Rate (VCR) |
+| **Pregunta experimental** | ¿El formulario de signos vitales de NursePulse permite completar correctamente los registros, incluidos los datos esenciales, en escenarios simulados? |
+| **Por qué (belief)** | Los campos digitales con validaciones pueden apoyar el registro oportuno; el campo de observaciones añade contexto sin ser obligatorio. |
+| **H1 / resultado esperado** | Al menos **90 %** de los registros serán correctos a la primera y la omisión de campos esenciales será **≤5 %**. |
+| **H0 / alternativa de no mejora** | La tasa de completitud correcta es menor al 90 %, o la omisión de campos esenciales supera 5 %. |
+| **Participantes y datos** | Profesionales de enfermería; casos sintéticos de mediciones. |
+| **Condición A (To-Be / experimental)** | Formulario digital NursePulse (versión To-Be con observaciones). |
+| **Condición B (As-Is / control)** | Registro físico o planilla equivalente, según condición de control original. |
+| **Fórmula de cálculo** | VCR (%) = registros correctos en primer intento / registros intentados × 100. Omisión (%) = campos esenciales ausentes / campos esenciales esperados × 100. |
+| **Criterio de decisión** | **Metas originales:** VCR ≥90 % y omisión esencial ≤5 %. La calidad de la observación contextual se informa por separado; no se deduce automáticamente de VCR. |
+| **Muestra prevista** | 8.2.5 propone 83 intentos (~17 participantes × cinco escenarios), a revisar por dependencia entre intentos del mismo usuario. |
+| **Tipo de experimento** | Conserva la evaluación original H-02; incorpora las observaciones como atributo específico To-Be. |
+
+**Procedimiento reproducible**
+
+1. Entregar a cada participante mediciones ficticias y un breve contexto clínico.
+2. Registrar los datos en condiciones A/B con orden alternado.
+3. Comparar valores y campos esenciales con hoja de respuestas.
+4. Evaluar separadamente si la observación, cuando corresponde, queda asociada al registro correcto.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, condition, record_id_test, first_try_correct, essential_fields_expected, essential_fields_missing, wrong_values, observation_expected, observation_recorded, duration_s`.
+
+**Estado de implementación:** TB-US-03 aún no cuenta con evidencia de implementación To-Be en 8.3.3. El formulario As-Is está documentado.
+
+**Evidencias y registros necesarios:** Faltan PR/commit To-Be, captura, pruebas, hoja de registros y resultados M-02.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-04. Eficiencia móvil y confirmación del guardado
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 10; H-06; hallazgo heurístico de falta de feedback; TB-US-04. |
+| **Historia asociada** | **TB-US-04** |
+| **Hipótesis vinculada** | H-06 (primaria); H-02 (relacionada) |
+| **Métrica** | M-06 — Mobile Task Efficiency (MTE); errores/confirmaciones como apoyo |
+| **Pregunta experimental** | ¿Las tareas de registro/consulta se realizan más rápido en móvil que en web sin perder finalización ni aumentar errores, y el usuario reconoce si el guardado fue confirmado? |
+| **Por qué (belief)** | El móvil puede ser más eficiente cerca del paciente si informa inequívocamente los resultados de la operación. |
+| **H1 / resultado esperado** | Móvil reduce el tiempo ≥**20 %**, su tasa de finalización no es inferior a la web en más de **10 pp**, y no registra más errores. |
+| **H0 / alternativa de no mejora** | No se cumplen conjuntamente los tres criterios, o la evidencia es insuficiente. |
+| **Participantes y datos** | Personal de enfermería que complete tareas idénticas en web y móvil con datos sintéticos. |
+| **Condición A (To-Be / experimental)** | Aplicación móvil en un dispositivo de prueba, con estado de guardado explícito si TB-US-04 está implementada. |
+| **Condición B (As-Is / control)** | Aplicación web para el mismo conjunto de tareas y datos de dificultad equivalente. |
+| **Fórmula de cálculo** | Éxito (%) = tareas completadas / tareas intentadas × 100. Ahorro de tiempo (%) = (tiempo_web − tiempo_móvil)/tiempo_web × 100. Diferencia de finalización (pp) = móvil − web. |
+| **Criterio de decisión** | **Meta original H-06:** ahorro ≥20 %, no inferioridad de finalización dentro de 10 pp, sin aumento de errores. **Criterio técnico adicional propuesto:** nunca mostrar «guardado exitoso» sin confirmación del servidor. |
+| **Muestra prevista** | 8.2.5 propone 15 participantes con tareas pareadas; no confundir varias tareas del mismo usuario con participantes independientes. |
+| **Tipo de experimento** | Conserva la comparación móvil vs web de la tarjeta original H-06 y añade el problema de feedback de guardado. |
+
+**Procedimiento reproducible**
+
+1. Preparar tareas equivalentes y alternar el orden de plataforma.
+2. Cronometrar apertura, registro, confirmación y consulta del dato.
+3. Contabilizar éxito, errores, reintentos y falsas percepciones de guardado.
+4. Realizar adicionalmente un caso de fallo de red en entorno controlado; registrar si el mensaje evita asumir un guardado inexistente.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, task_id, platform, order, success, duration_s, error_count, retries, server_confirmed, success_message_shown, false_success, notes`.
+
+**Estado de implementación:** TB-US-04 no cuenta con evidencia de implementación To-Be en 8.3.3.
+
+**Evidencias y registros necesarios:** Faltan versión móvil corregida, video de ejecución, datos pareados de web/móvil y prueba controlada de pérdida de conexión.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-05. Consulta de evolución clínica en vista integrada
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 4; H-03; BG-03; TB-US-05. |
+| **Historia asociada** | **TB-US-05** |
+| **Hipótesis vinculada** | H-03 |
+| **Métrica** | M-03 — Clinical Information Retrieval Time (CIRT) |
+| **Pregunta experimental** | ¿Una vista integrada permite hallar información clínica reciente más rápido que navegar entre módulos separados? |
+| **Por qué (belief)** | Un resumen coherente de signos vitales, eventos y alertas reduce navegación y carga de búsqueda. |
+| **H1 / resultado esperado** | La vista integrada reduce el tiempo medio de localización en al menos **30 %**, sin elevar los errores de respuesta. |
+| **H0 / alternativa de no mejora** | La reducción es menor a 30 %, aumenta el error o la evidencia es insuficiente. |
+| **Participantes y datos** | Profesionales clínicos autorizados del segmento de prueba; los roles definitivos se alinearán con el alcance institucional. |
+| **Condición A (To-Be / experimental)** | Vista To-Be integrada de evolución clínica. |
+| **Condición B (As-Is / control)** | Información equivalente distribuida en pantallas/módulos As-Is. |
+| **Fórmula de cálculo** | Reducción (%) = (tiempo medio B − tiempo medio A)/tiempo medio B × 100. Exactitud (%) = respuestas correctas / respuestas × 100. |
+| **Criterio de decisión** | **Meta original:** reducción ≥30 % sin incremento de respuestas erróneas. |
+| **Muestra prevista** | 8.2.5 propone 15 participantes con diseño pareado y orden contrabalanceado. |
+| **Tipo de experimento** | Conserva la tarjeta original H-03 y la conecta con la vista To-Be. |
+
+**Procedimiento reproducible**
+
+1. Crear un paciente sintético con historial y respuestas verificables.
+2. Presentar preguntas de búsqueda de datos concretos.
+3. Alternar condiciones A/B con escenarios equivalentes.
+4. Cronometrar hasta identificar el dato y puntuar si es correcto.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, task_id, condition, order, duration_s, answer, answer_correct, navigation_steps`.
+
+**Estado de implementación:** TB-US-05 no cuenta con evidencia de implementación To-Be en 8.3.3.
+
+**Evidencias y registros necesarios:** Faltan captura/verificación de vista To-Be, guion de preguntas, grabación o cronometraje y resultados M-03.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-06. Reconocimiento de alertas priorizadas
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 7; H-05; TB-US-06. |
+| **Historia asociada** | **TB-US-06** |
+| **Hipótesis vinculada** | H-05 |
+| **Métrica** | M-05 — Priority Alert Recognition Time (PART) |
+| **Pregunta experimental** | ¿La jerarquía por severidad y estado permite identificar antes y mejor la alerta de mayor prioridad? |
+| **Por qué (belief)** | Los filtros y señales de gravedad hacen más reconocibles los eventos prioritarios. |
+| **H1 / resultado esperado** | El tiempo de identificación se reduce ≥**30 %** y el acierto es ≥**90 %**. |
+| **H0 / alternativa de no mejora** | Alguna de esas condiciones no se alcanza, o la evidencia resulta insuficiente. |
+| **Participantes y datos** | Profesionales de enfermería/coordinación; alertas ficticias estandarizadas. |
+| **Condición A (To-Be / experimental)** | Lista con severidad, estado y filtros (To-Be). |
+| **Condición B (As-Is / control)** | Lista plana sin jerarquía, con el mismo conjunto de alertas. |
+| **Fórmula de cálculo** | Reducción (%) = (tiempo B − tiempo A)/tiempo B × 100. Acierto (%) = primeras selecciones correctas / intentos × 100. |
+| **Criterio de decisión** | **Metas originales:** tiempo −30 % y acierto ≥90 %. |
+| **Muestra prevista** | 8.2.5 propone 15 participantes para tiempos pareados y 42 intentos de clasificación; agrupar los intentos del mismo usuario. |
+| **Tipo de experimento** | Conserva la tarjeta original H-05 y la vincula con filtros/jerarquía To-Be. |
+
+**Procedimiento reproducible**
+
+1. Construir dos listados equivalentes con una prioridad clínica correcta definida antes de la prueba.
+2. Solicitar abrir la alerta que requiere la primera acción.
+3. Medir segundos hasta la primera selección, exactitud y cambios de selección.
+4. Alternar orden de exposición.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, condition, order, first_opened_alert, priority_correct, duration_s, retries`.
+
+**Estado de implementación:** TB-US-06 no cuenta con evidencia de implementación To-Be en 8.3.3.
+
+**Evidencias y registros necesarios:** Faltan capturas comparables de ambos diseños, registro de primeras selecciones y resultados M-05.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-07. Cierre seguro de alertas críticas
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Problema heurístico de cierre de alerta crítica sin confirmación; TB-US-07; H-05 de forma indirecta. |
+| **Historia asociada** | **TB-US-07** |
+| **Hipótesis vinculada** | H-05 (vínculo temático, no prueba directa) |
+| **Métrica** | Seguridad de operación: cierres no autorizados/accidentales; M-05 solo contextual |
+| **Pregunta experimental** | ¿La confirmación con justificación impide cerrar una alerta crítica de forma accidental y deja evidencia verificable? |
+| **Por qué (belief)** | Una confirmación explícita con motivo y autorización reduce cierres accidentales. |
+| **H1 / resultado esperado** | Con el nuevo flujo, ninguna alerta de los casos de prueba se cierra sin confirmación, motivo y actor verificado. |
+| **H0 / alternativa de no mejora** | Se produce al menos un cierre no confirmado, sin motivo o sin atribución válida durante la batería de prueba. |
+| **Participantes y datos** | Profesionales clínicos autorizados y testers; alertas sintéticas sin pacientes reales. |
+| **Condición A (To-Be / experimental)** | Flujo To-Be con confirmación y justificación obligatoria. |
+| **Condición B (As-Is / control)** | Flujo anterior sin confirmación explícita, en un entorno seguro y reversible. |
+| **Fórmula de cálculo** | Tasa de cierre indebido (%) = cierres indebidos / intentos de cierre no válidos × 100. Trazabilidad completa (%) = cierres con actor, motivo y fecha/hora / cierres válidos × 100. |
+| **Criterio de decisión** | **Criterio de aceptación de software propuesto:** 0 cierres indebidos en la batería definida y 100 % de cierres válidos con los datos requeridos. Estos valores no representan evidencia estadística ni validan directamente H-05. |
+| **Muestra prevista** | Batería de casos funcionales/seguridad + prueba exploratoria de usabilidad; número de usuarios no prescrito por la fuente. |
+| **Tipo de experimento** | Nueva tarjeta derivada de evaluación heurística; NO reutilizar el 30 % de tiempo de H-05 como si midiera cierre seguro. |
+
+**Procedimiento reproducible**
+
+1. Crear alertas ficticias y casos de cancelación, confirmación, falta de motivo y acceso sin permisos.
+2. Intentar cerrar cada alerta en ambas condiciones.
+3. Revisar estado final y auditoría mediante la interfaz y, cuando proceda, API/BD de pruebas.
+4. Observar también si se dificulta injustificadamente un cierre válido.
+
+**Datos mínimos que deben quedar registrados:** `case_id, actor_role, condition, attempted_action, confirmation, reason_present, permitted, state_before, state_after, audit_complete, expected, passed`.
+
+**Estado de implementación:** TB-US-07 no cuenta con evidencia de implementación To-Be en 8.3.3.
+
+**Evidencias y registros necesarios:** Faltan commit, pruebas de permisos, captura de diálogo, auditoría del cierre y hoja de ejecuciones.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-08. Trazabilidad verificable del actor clínico
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 3; H-04; BG-05; TB-US-08. |
+| **Historia asociada** | **TB-US-08** |
+| **Hipótesis vinculada** | H-04 |
+| **Métrica** | M-04 — Traceability Accuracy Rate (TAR); seguridad de atribución como apoyo |
+| **Pregunta experimental** | ¿Un coordinador puede reconstruir quién hizo qué y cuándo, y el backend impide falsificar al responsable? |
+| **Por qué (belief)** | La información visible de auditoría solo es confiable si el actor se atribuye desde la autenticación del servidor. |
+| **H1 / resultado esperado** | Los usuarios responden correctamente ≥**85 %** de las preguntas de auditoría y los casos de seguridad impiden atribuir una acción a otro actor. |
+| **H0 / alternativa de no mejora** | La exactitud queda por debajo del umbral, o el backend acepta una atribución falsificada. |
+| **Participantes y datos** | Jefes/coordinadores o usuarios autorizados para la lectura; pruebas de API realizadas por desarrolladores/testers. |
+| **Condición A (To-Be / experimental)** | Auditoría NursePulse con responsable, marca temporal y registro identificable; backend con actor derivado de sesión. |
+| **Condición B (As-Is / control)** | Historial con atributos de actor/tiempo ocultos para la tarea de comprensión; controles de seguridad se prueban directamente sobre la API To-Be. |
+| **Fórmula de cálculo** | TAR (%) = respuestas correctas / respuestas totales × 100. Tasa de falsificación exitosa = operaciones atribuidas a actor ajeno / intentos de falsificación × 100. |
+| **Criterio de decisión** | **Meta original H-04:** TAR ≥85 %. **Criterio técnico propuesto:** 0 atribuciones indebidas en todos los tests diseñados. |
+| **Muestra prevista** | 8.2.5 propone 50 respuestas (~10 participantes × cinco preguntas); tener en cuenta agrupación por participante. |
+| **Tipo de experimento** | Conserva la tarjeta original H-04; amplía el protocolo para el riesgo de actor enviado por cliente. |
+
+**Procedimiento reproducible**
+
+1. Generar acciones sintéticas con cuentas de prueba distintas.
+2. Presentar cinco preguntas de auditoría por participante (actor, momento, operación, entidad, estado).
+3. Puntuar respuestas correctas y documentar tiempos.
+4. Ejecutar solicitudes API intentando introducir IDs de actor ajenos; verificar identidad persistida y rechazo/ignorancia del campo manipulado.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, condition, question_id, answer_correct, duration_s; api_case_id, authenticated_actor, payload_actor, persisted_actor, passed`.
+
+**Estado de implementación:** **Implementación documentada en PR backend #16 ABIERTO**, aún no integrada en `deploy/render-docker` según la última revisión; el reporte describe 123 tests, pero no resultados de entrevistas To-Be.
+
+**Evidencias y registros necesarios:** `assets/chapter-8/tb-us-08-vital-sign-recorded.jpg`; PR `https://github.com/NursePulse/Backend-NursePulse/pull/16`; faltan respuestas de coordinadores y cálculo TAR.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-09. Dashboard de pacientes, alertas y pendientes
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | TB-US-09; H-03/H-05; hipótesis del capítulo I actualizado sobre centralización. |
+| **Historia asociada** | **TB-US-09** |
+| **Hipótesis vinculada** | H-03 (principal); H-05 (secundaria) |
+| **Métrica** | M-03 — CIRT; identificación correcta de pendientes como medida complementaria |
+| **Pregunta experimental** | ¿El dashboard centralizado reduce tiempo de consulta y permite identificar el pendiente prioritario sin abrir módulos separados? |
+| **Por qué (belief)** | La visión general facilita hallar el estado del turno y seleccionar la siguiente acción. |
+| **H1 / resultado esperado** | La consulta de datos del turno será ≥**30 %** más rápida con dashboard sin aumentar errores, usando el umbral existente de H-03 para esta comparación; se medirá por separado la exactitud de pendientes. |
+| **H0 / alternativa de no mejora** | No se logra ese ahorro o aumentan respuestas erróneas. |
+| **Participantes y datos** | Profesionales de enfermería y coordinadores de clínica privada; turno sintético. |
+| **Condición A (To-Be / experimental)** | Dashboard To-Be con datos del turno, alertas y pendientes. |
+| **Condición B (As-Is / control)** | Navegación por módulos As-Is con exactamente los mismos datos. |
+| **Fórmula de cálculo** | Reducción (%) = (tiempo medio B − tiempo medio A) / tiempo medio B × 100. Exactitud de pendientes (%) = pendientes correctamente identificados / pendientes solicitados × 100. |
+| **Criterio de decisión** | **Meta adoptada de H-03 para el objetivo de búsqueda:** ≥30 % menos tiempo sin más errores. La precisión de pendientes es métrica complementaria sin umbral validado en 8.2. |
+| **Muestra prevista** | Reutilizar guion/muestra planificada para H-03 (15 participantes propuestos), sin duplicar observaciones de usuarios como independientes. |
+| **Tipo de experimento** | Nueva tarjeta específica To-Be, derivada del dashboard; no reemplaza la condición de control de H-03. |
+
+**Procedimiento reproducible**
+
+1. Preparar un turno sintético con información conocida.
+2. Pedir localizar pacientes con registros pendientes y responder preguntas específicas.
+3. Cronometrar cada tarea A/B con orden alternado.
+4. Puntuar aciertos; no asumir que el usuario atendió un evento real.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, task_id, condition, order, duration_s, correct_answer, pending_correct, navigation_steps`.
+
+**Estado de implementación:** TB-US-09 no cuenta con evidencia de implementación To-Be en 8.3.3.
+
+**Evidencias y registros necesarios:** Faltan prototipo/versión To-Be, matriz de pendientes sintéticos y tiempos/errores por tarea.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-10. Integridad de la instrumentación experimental
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Tracking Plan 8.2.8; TB-US-10; TS-08/TS-09. |
+| **Historia asociada** | **TB-US-10** |
+| **Hipótesis vinculada** | Historia habilitadora de H-01 a H-07; NO hipótesis de impacto clínico |
+| **Métrica** | Cobertura e integridad de eventos del Tracking Plan 8.2.8 |
+| **Pregunta experimental** | ¿La instrumentación captura todos los eventos definidos en los casos de prueba con propiedades suficientes y sin datos personales clínicos? |
+| **Por qué (belief)** | Sin eventos confiables no es posible calcular de manera reproducible las métricas de los experimentos. |
+| **H1 / resultado esperado** | Cada evento esperado en el conjunto de casos de prueba se registra exactamente conforme al contrato definido y permite calcular su métrica. |
+| **H0 / alternativa de no mejora** | Algún evento esperado falta, está duplicado indebidamente, tiene un esquema inválido o contiene información clínica personal que no debía recolectarse. |
+| **Participantes y datos** | Equipo de QA/desarrollo usando cuentas y datos sintéticos en web y móvil. |
+| **Condición A (To-Be / experimental)** | Aplicaciones instrumentadas según Tracking Plan. |
+| **Condición B (As-Is / control)** | Lista esperada de eventos y propiedades derivada del guion de acciones; no es una condición experimental clínica. |
+| **Fórmula de cálculo** | Cobertura (%) = eventos esperados registrados correctamente / eventos esperados × 100. Integridad (%) = eventos válidos / eventos observados × 100. |
+| **Criterio de decisión** | **Criterio técnico propuesto:** 100 % de eventos esperados registrados correctamente en los casos de aceptación y 0 eventos con datos sensibles prohibidos. **No es validación de H-01 a H-07**. |
+| **Muestra prevista** | Batería de pruebas por evento y plataforma; no requiere participantes clínicos para verificar la emisión de eventos. |
+| **Tipo de experimento** | Nueva tarjeta técnica derivada del Tracking Plan; no atribuirle el carácter de entrevista de validación clínica. |
+
+**Procedimiento reproducible**
+
+1. Definir catálogo de eventos, disparador y propiedades requeridas.
+2. Ejecutar los guiones para SBAR, vitales, consulta, alertas, landing y móvil.
+3. Exportar el log de eventos sin datos sensibles.
+4. Comparar cada evento esperado contra el observado, revisar duplicados y validar esquemas.
+5. Documentar cálculo reproducible de cada KPI soportado.
+
+**Datos mínimos que deben quedar registrados:** `test_case_id, channel, event_name, expected_count, observed_count, schema_valid, no_sensitive_data, passed, evidence_link`.
+
+**Estado de implementación:** TB-US-10 no cuenta con evidencia de implementación To-Be en 8.3.3; 8.2.8 identifica la instrumentación de analítica de producto como pendiente.
+
+**Evidencias y registros necesarios:** Faltan instrumentación, pruebas automatizadas del evento, exportación de log de demostración y registro de privacidad.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-11. Comprensión y CTA de la Landing Page
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 13; H-07; BG-01; TB-US-11. |
+| **Historia asociada** | **TB-US-11** |
+| **Hipótesis vinculada** | H-07 |
+| **Métrica** | M-07 — Value Proposition Comprehension Rate (VPCR) |
+| **Pregunta experimental** | ¿Los visitantes comprenden el propósito de NursePulse y encuentran sin ayuda cómo solicitar información? |
+| **Por qué (belief)** | Una propuesta de valor clara y un llamado a la acción visible reducen la confusión. |
+| **H1 / resultado esperado** | Al menos **70 %** de participantes explica correctamente la finalidad de la plataforma y al menos **80 %** encuentra el CTA sin ayuda. |
+| **H0 / alternativa de no mejora** | Alguna de las dos proporciones queda por debajo de su umbral. |
+| **Participantes y datos** | Visitantes potenciales y representantes institucionales del segmento objetivo. |
+| **Condición A (To-Be / experimental)** | Landing Page To-Be con propuesta de valor y CTA destacados. |
+| **Condición B (As-Is / control)** | Variante de control con el mismo contenido esencial pero sin jerarquía visual destacada para propuesta y CTA, como especifica 8.1.5. |
+| **Fórmula de cálculo** | Comprensión (%) = explicaciones correctas / participantes × 100. Localización CTA (%) = participantes que lo encuentran sin ayuda / participantes × 100. |
+| **Criterio de decisión** | **Metas originales:** comprensión ≥70 % y CTA ≥80 %. Tasa de clic real puede analizarse adicionalmente, pero no reemplaza las pruebas de comprensión. |
+| **Muestra prevista** | 8.2.5 propone 37 visitantes; primera ronda más pequeña se informa como exploratoria. |
+| **Tipo de experimento** | Conserva la tarjeta original H-07 y vincula los criterios con la Landing Page To-Be. |
+
+**Procedimiento reproducible**
+
+1. Mostrar una variante sin guía del moderador.
+2. Preguntar en formato abierto qué problema resuelve NursePulse.
+3. Solicitar localizar la acción para pedir información.
+4. Puntuar mediante rúbrica previa de comprensión y registrar necesidad de ayuda; alternar variantes entre participantes.
+
+**Datos mínimos que deben quedar registrados:** `participant_id, variant, correctly_explained, cta_found_without_help, seconds_to_cta, cta_clicked, notes`.
+
+**Estado de implementación:** TB-US-11 no cuenta con evidencia To-Be en 8.3.3. Las correcciones de enlaces y marca de la Landing Page son cambios independientes de la experimentación H-07.
+
+**Evidencias y registros necesarios:** Faltan capturas de variantes, cuestionario, rúbrica de respuestas y resultados M-07.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-12. Comprensión de planes y alcance institucional
+
+| Elemento | Diseño de la tarjeta |
+|---|---|
+| **Question Backlog y origen** | Question Backlog prioridad 8; H-08; TB-US-12; planes Essential, Professional y Enterprise. |
+| **Historia asociada** | **TB-US-12** |
+| **Hipótesis vinculada** | H-08 |
+| **Métrica** | M-08 — Scope Differentiation Rate (SDR) e interés institucional |
+| **Pregunta experimental** | ¿Los representantes de clínicas comprenden que NursePulse complementa un HIS/EHR, identifican un plan apropiado y muestran interés en evaluarlo? |
+| **Por qué (belief)** | Explicar módulos, planes y límites del sistema favorece una evaluación institucional informada. |
+| **H1 / resultado esperado** | Al menos **70 %** distingue correctamente el alcance frente a HIS/EHR y al menos **3 instituciones distintas** manifiestan interés en evaluar NursePulse. |
+| **H0 / alternativa de no mejora** | No se cumple alguna de esas dos condiciones. |
+| **Participantes y datos** | Representantes de instituciones de salud; registro separado por institución. |
+| **Condición A (To-Be / experimental)** | Presentación de NursePulse como plataforma complementaria con planes y funciones. |
+| **Condición B (As-Is / control)** | Presentación genérica de plataforma clínica, como establece 8.1.5; usar materiales equivalentes en extensión y no sugestivos. |
+| **Fórmula de cálculo** | SDR (%) = representantes que diferencian correctamente el alcance / representantes evaluados × 100. Instituciones interesadas = cantidad de instituciones distintas con interés explícito documentado. |
+| **Criterio de decisión** | **Metas originales:** SDR ≥70 % y ≥3 instituciones interesadas. Como se indica en 8.2.5, este diseño es **descriptivo/cualitativo**, no una demostración de significación inferencial. |
+| **Muestra prevista** | 8.2.5 propone 5–8 entrevistas institucionales; con ese tamaño, reportar frecuencias y denominadores de forma explícita. |
+| **Tipo de experimento** | Conserva la tarjeta original H-08 y relaciona comprensión de alcance con planes SaaS. |
+
+**Procedimiento reproducible**
+
+1. Seleccionar representantes institucionales y obtener consentimiento.
+2. Presentar material asignado.
+3. Hacer pregunta abierta sobre HIS/EHR y pedir selección de plan para un escenario.
+4. Registrar comprensión con rúbrica previa y expresión concreta de interés, sin suponer una compra.
+
+**Datos mínimos que deben quedar registrados:** `representative_id, institution_id_anon, variant, scope_correct, plan_correct, reason, interest_explicit, consent_recorded`.
+
+**Estado de implementación:** TB-US-12 no cuenta con evidencia de implementación To-Be ni de validación institucional en 8.3.3.
+
+**Evidencias y registros necesarios:** Faltan fichas de entrevista, rúbrica, consentimiento, listado anónimo de instituciones y cálculo M-08.
+
+**Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
+
+---
+
+#### EC-EX-01. Entrevista exploratoria: campos indispensables en SBAR
+
+Esta tarjeta corresponde a la pregunta exploratoria del *Question Backlog* (prioridad 2). Su enfoque es cualitativo y no presupone una hipótesis estadística.
+
+| Elemento | Descripción |
+|---|---|
+| Pregunta | ¿Qué elementos SBAR considera el personal de enfermería indispensables, quién los utiliza, en qué situaciones se omiten y por qué? |
+| Propósito | Calibrar contenidos obligatorios y criterios clínicos de la checklist de EC-02 antes de ejecutar el experimento. |
+| Método | Entrevistas semiestructuradas a personal de enfermería con un guion común. |
+| Registro | Participante anonimizado, componentes mencionados, ejemplos, contexto, razones, comentarios y códigos cualitativos. |
+| Análisis | Codificación temática; reportar recuentos de menciones y citas breves anonimizadas, sin confundir frecuencia de menciones con efectividad del producto. |
+| Decisión | Ajustar checklist SBAR y posibles validaciones del formulario antes del estudio A/B. |
+| Estado | La pregunta y tarjeta están documentadas; no se verificó un conjunto de nuevas entrevistas To-Be con sus registros. |
+
+#### Protocolo de ejecución y recolección de datos
+
+Para cada tarjeta, el equipo debe preparar:
+
+1. **Versión verificable del producto:** URL o compilación, rama y commit, fecha, credenciales de prueba (no compartir contraseñas en el informe) y conjunto de datos sintéticos.
+2. **Guion y condiciones:** tarea exacta, escenario, definición de éxito/error, variante A y variante B, orden de exposición y reglas para detener el cronómetro.
+3. **Reclutamiento y ética:** rol de cada participante, consentimiento, código anónimo y condiciones de acceso. Los estudios de instituciones identifican entidades distintas sin publicar datos sensibles.
+4. **Registro en bruto:** una fila por tarea o traspaso/participante, no solo una captura o porcentaje final. Preservar vínculos entre tareas repetidas de una misma persona.
+5. **Análisis:** fórmulas aplicadas, numeradores y denominadores, resultados A/B, incertidumbre e interpretación según el diseño y la muestra real.
+6. **Implementación:** link a commit/PR y captura/video de la funcionalidad; ejecutar la historia frente al docente con datos ficticios.
+7. **Conclusión trazable:** problema → Question Backlog → tarjeta → historia → funcionalidad → datos → decisión → mejora futura. Registrar también errores, resultados adversos y limitaciones.
+
+**Esquema sugerido de registro crudo por tarea:**
+
+| Campo | Qué registra | Ejemplo permitido |
+|---|---|---|
+| `session_id` | Sesión sin nombre real | `S001` |
+| `participant_id` | Identificador anónimo | `P001` |
+| `experiment_card_id` | Identificador EC | `EC-02` |
+| `story_id` | Historia To-Be asociada | `TB-US-02` |
+| `scenario_id` | Caso sintético | `CASE-01` |
+| `condition` | A/B o control definido | `A` |
+| `order` | Posición de la condición | `1` |
+| `success` | Cumplió criterio de tarea (0/1) | `1` |
+| `duration_s` | Segundos medidos | `72` |
+| `items_expected` | Elementos evaluables | `8` |
+| `items_missing` | Omisiones observadas | `1` |
+| `errors_count` | Errores predefinidos | `0` |
+| `observer_id` | Evaluador anonimizado | `O01` |
+| `evidence_ref` | Archivo o captura vinculada | `evidencias/S001-EC02-A.png` |
+
+> Los valores mostrados en la columna «Ejemplo permitido» **ilustran el formato exclusivamente**, no son registros de experimentación de NursePulse. Crear filas reales solo después de ejecutar las sesiones.
+
+#### Relación con la implementación y la evaluación de resultados
+
+| EC | Historia | Código To-Be según 8.3.3 | Evidencia funcional | Datos comparativos para hipótesis | Siguiente trabajo comprobable |
+|---|---|---|---|---|---|
+| EC-01 | TB-US-01 | Web `main` | Dos capturas documentadas | No documentados | Registro de tiempos y exactitud A/B |
+| EC-02 | TB-US-02 | Web `main` | Captura de validación visual | No documentados | Checklist y medición de omisiones |
+| EC-03 | TB-US-03 | Pendiente | Sin evidencia To-Be | No documentados | Implementar y probar observaciones |
+| EC-04 | TB-US-04 | Pendiente | Sin evidencia To-Be | No documentados | Feedback de guardado + prueba móvil/web |
+| EC-05 | TB-US-05 | Pendiente | Sin evidencia To-Be | No documentados | Vista integrada + tareas cronometradas |
+| EC-06 | TB-US-06 | Pendiente | Sin evidencia To-Be | No documentados | Filtros y jerarquía + comparación A/B |
+| EC-07 | TB-US-07 | Pendiente | Sin evidencia To-Be | No documentados | Confirmación, motivo y pruebas de seguridad |
+| EC-08 | TB-US-08 | PR backend #16 abierto | Captura y pruebas reportadas | No documentados | Fusionar/verificar CI + cuestionario TAR |
+| EC-09 | TB-US-09 | Pendiente | Sin evidencia To-Be | No documentados | Dashboard y tiempos de consulta |
+| EC-10 | TB-US-10 | Pendiente | Sin analítica de producto documentada | No documentados | Instrumentar y probar eventos 8.2.8 |
+| EC-11 | TB-US-11 | Pendiente | Solo correcciones de auditoría externa | No documentados | Variante To-Be y test comprensión/CTA |
+| EC-12 | TB-US-12 | Pendiente | Sin evidencia To-Be | No documentados | Material de planes y entrevistas institucionales |
 
 ## 8.2. Experiment Design
 
