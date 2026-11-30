@@ -96,6 +96,6 @@ Ninguna prueba local se presenta como prueba de producción.
 
 ## 7. Pendiente
 
-1. Aprobar e integrar el PR backend #17 en `deploy/render-docker`. Después, actualizar y fusionar el PR #16 (la reconciliación ya está probada en local, 140/140). Desplegar en Render. Integrar el PR frontend #6 en `main` y esperar el despliegue de Vercel.
+1. **Actualizado (30/11/2026):** los PR backend #17 y #16 ya se fusionaron en `deploy/render-docker`, en ese orden, reconciliados sin perder funcionalidad de ninguno (140/140 pruebas, verificado en CI). Falta desplegar ese backend en Render, y después integrar el PR frontend #6 en `main` y esperar el despliegue de Vercel.
 2. Repetir en producción el procedimiento de la sección 4 con cuentas de prueba y guardar las capturas.
 3. Las métricas experimentales de EC-07 (tasa de cierre indebido con participantes) y el TAR de EC-08 siguen **pendientes de medición** (sección 8.4).
