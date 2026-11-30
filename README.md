@@ -750,9 +750,17 @@ Todas las sesiones con usuarios utilizarán **casos y pacientes sintéticos**, c
 
 **Datos mínimos que deben quedar registrados:** `case_id, actor_role, condition, attempted_action, confirmation, reason_present, permitted, state_before, state_after, audit_complete, expected, passed`.
 
-**Estado de implementación:** TB-US-07 no cuenta con evidencia de implementación To-Be en 8.3.3.
+**Estado de implementación:** **En PR** (ver 8.3.3.3 y 8.3.3.5). Código en [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) (backend) y [Frontend PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) (frontend), ambos con CI aprobado; **aún no integrados ni desplegados en producción**.
 
-**Evidencias y registros necesarios:** Faltan commit, pruebas de permisos, captura de diálogo, auditoría del cierre y hoja de ejecuciones.
+| Nivel de evidencia | Estado |
+|---|---|
+| Implementación | Realizada en PR #17 y PR #6 (pendiente de merge) |
+| Pruebas automatizadas | Ejecutadas: backend 140/140 (`mvn test`), frontend 74/74 (`npm test`) |
+| Prueba E2E local (datos sintéticos) | Ejecutada: TC-07-01, TC-07-02 y TC-07-03 superados en local |
+| Prueba en producción | Pendiente (requiere merge y despliegue) |
+| Validación con participantes | No realizada: no demuestra usabilidad ni la tasa de cierre indebido con usuarios |
+
+**Evidencias y registros:** [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md) (capturas del diálogo, cancelación, cierre y auditoría en local). Falta la hoja de ejecuciones con participantes y la repetición en producción.
 
 **Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
 
@@ -787,9 +795,17 @@ Todas las sesiones con usuarios utilizarán **casos y pacientes sintéticos**, c
 
 **Datos mínimos que deben quedar registrados:** `participant_id, scenario_id, condition, question_id, answer_correct, duration_s; api_case_id, authenticated_actor, payload_actor, persisted_actor, passed`.
 
-**Estado de implementación:** **Implementación documentada en PR backend #16 ABIERTO**, aún no integrada en `deploy/render-docker` según la última revisión; el reporte describe 123 tests, pero no resultados de entrevistas To-Be.
+**Estado de implementación:** **En PR**. La atribución del actor desde la sesión está en [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) (signos vitales, alertas, auditoría; CI aprobado, pendiente de integración). Para el flujo de alertas, [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) añade verificación del usuario en IAM, rechazo de actores enviados por el cliente y auditoría transaccional (CI aprobado, pendiente de integración). Ninguno está desplegado en producción todavía.
 
-**Evidencias y registros necesarios:** `assets/chapter-8/tb-us-08-vital-sign-recorded.jpg`; PR `https://github.com/NursePulse/Backend-NursePulse/pull/16`; faltan respuestas de coordinadores y cálculo TAR.
+| Nivel de evidencia | Estado |
+|---|---|
+| Implementación | PR #16 y PR #17 (pendientes de merge; los conflictos entre ambos ya están reconciliados en local sin perder funcionalidades del PR #16) |
+| Pruebas automatizadas | PR #17: 140/140, incluidos los casos de falsificación de actor y de permisos; árbol reconciliado #16 + #17: 140/140 |
+| Prueba E2E/API local | Ejecutada: TC-08-01, TC-08-02 y TC-08-03 superados en local |
+| Prueba en producción | Pendiente |
+| Validación con participantes (TAR, M-04) | No realizada: no hay respuestas de coordinadores ni cálculo de TAR |
+
+**Evidencias y registros:** `assets/chapter-8/tb-us-08-vital-sign-recorded.jpg`; [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md); [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16); [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17). Faltan respuestas de coordinadores y el cálculo del TAR.
 
 **Estado de validación experimental:** pendiente de medición. Los datos obtenidos y su interpretación se presentarán en la sección 8.4.
 
@@ -1001,8 +1017,8 @@ Para cada tarjeta, el equipo debe preparar:
 | EC-04 | TB-US-04 | Pendiente | Sin evidencia To-Be | No documentados | Feedback de guardado + prueba móvil/web |
 | EC-05 | TB-US-05 | Pendiente | Sin evidencia To-Be | No documentados | Vista integrada + tareas cronometradas |
 | EC-06 | TB-US-06 | Pendiente | Sin evidencia To-Be | No documentados | Filtros y jerarquía + comparación A/B |
-| EC-07 | TB-US-07 | Pendiente | Sin evidencia To-Be | No documentados | Confirmación, motivo y pruebas de seguridad |
-| EC-08 | TB-US-08 | PR backend #16 abierto | Captura y pruebas reportadas | No documentados | Fusionar/verificar CI + cuestionario TAR |
+| EC-07 | TB-US-07 | En PR: backend #17 + web #6 (CI aprobado, sin desplegar) | Pruebas automatizadas y E2E local con capturas | No documentados | Merge, despliegue, prueba en producción y sesiones con participantes |
+| EC-08 | TB-US-08 | En PR: backend #16 + #17 (CI aprobado, sin desplegar) | Captura de signos vitales; pruebas de falsificación/permisos (auto y local) | No documentados | Merge, despliegue, prueba en producción + cuestionario TAR |
 | EC-09 | TB-US-09 | Pendiente | Sin evidencia To-Be | No documentados | Dashboard y tiempos de consulta |
 | EC-10 | TB-US-10 | Pendiente | Sin analítica de producto documentada | No documentados | Instrumentar y probar eventos 8.2.8 |
 | EC-11 | TB-US-11 | Pendiente | Solo correcciones de auditoría externa | No documentados | Variante To-Be y test comprensión/CTA |
@@ -2204,11 +2220,12 @@ La propuesta de organización por Sprints de 8.3.2 planificaba tres sprints (Ins
 
 | Story ID | Título | Story Points | Repositorio | Estado |
 |---|---|---:|---|---|
-| TB-US-08 | Fortalecimiento de la trazabilidad de acciones clínicas | 8 | Backend | Completada, pendiente de merge (PR #16 → `deploy/render-docker`, bloqueado por check de CI) |
+| TB-US-08 | Fortalecimiento de la trazabilidad de acciones clínicas | 8 | Backend | Implementada en PR #16 (CI aprobado) y reforzada para alertas en PR #17 (CI aprobado); pendientes de merge en `deploy/render-docker` y de despliegue |
+| TB-US-07 | Confirmación del cierre de alertas críticas | 5 | Backend + Frontend-Web | Implementada en PR #17 (backend) y PR #6 (web), CI aprobado; pendiente de merge, despliegue y prueba en producción |
 | TB-US-01 | Autocompletar antecedentes clínicos en el traspaso SBAR | 5 | Frontend-Web | Completada y en `main` |
 | TB-US-02 | Verificación de completitud del formulario SBAR | 3 | Frontend-Web | Completada y en `main` |
 
-**Pendientes del Sprint To-Be 1:** TB-US-10 (registro de eventos para experimentación) y TB-US-07 (confirmación del cierre de alertas críticas) no se implementaron.
+**Pendientes del Sprint To-Be 1:** TB-US-10 (registro de eventos para experimentación) no se implementó. TB-US-07 se incorporó después al sprint como corrección del defecto del botón *Atender* y del cierre de alertas (ver 8.3.3.3 y 8.3.3.5).
 
 **Pendientes del Sprint To-Be 2:** TB-US-03 (registro de signos vitales con observaciones) y TB-US-04 (estado de guardado en la aplicación móvil) no se implementaron.
 
@@ -2246,6 +2263,24 @@ Ninguna historia To-Be relacionada con la Landing Page (TB-US-11: Comprensión y
 
 **Cobertura de pruebas.** Igual que TB-US-01, no se agregó una prueba unitaria automatizada dedicada; la verificación es manual.
 
+#### TB-US-07: Confirmación del cierre de alertas críticas (Frontend-Web)
+
+**Estado.** [Frontend PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) → `main`, CI aprobado (`npm test` 74/74, `npm run build` correcto). **Pendiente de merge y despliegue en Vercel**: no debe integrarse antes de que el backend compatible ([Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17)) esté en producción.
+
+**Defecto de partida.** El frontend desplegado enviaba `PATCH /alerts/{id}/attend` con cuerpo `null` y sin `Content-Type`. El backend desplegado respondía 500 y la interfaz mostraba "No se pudo actualizar la alerta". Se reprodujo en local con las versiones desplegadas (captura en [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md)).
+
+**Implementación.**
+- *Atender* envía `{}`; el cierre envía solo `resolutionNotes`. El responsable lo determina el backend a partir de la sesión.
+- *Resolver* abre un diálogo de confirmación con la identificación de la alerta, un mensaje y un motivo obligatorio (se recortan los espacios; máximo 255 caracteres, con contador).
+- *Cancelar* no envía ninguna petición. *Confirmar cierre* queda deshabilitado si el motivo no es válido o mientras se procesa.
+- La acción rápida del panel de notificaciones abre el mismo diálogo.
+- Nuevo filtro *Cerradas*; las tarjetas muestran quién atendió y quién cerró, cuándo y por qué. Hay mensajes de error para 0/400/401/403/404/409/422.
+- El cliente ya no registra auditoría de atender/cerrar, para evitar duplicados con la auditoría del backend.
+
+**Evidencia.** Pruebas automatizadas DOM (`alert-list.spec.ts`, con `HttpTestingController`) y E2E en navegador **en local** con datos sintéticos (capturas en [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md)). **No es evidencia de producción.**
+
+![Diálogo de cierre con motivo obligatorio (local, datos sintéticos)](assets/chapter-8/ec-07/04a-close-dialog-empty-reason.jpg)
+
 ### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
 Ninguna historia To-Be de la aplicación móvil (TB-US-04: Visualización del estado de guardado en la aplicación móvil) fue implementada durante este ciclo. El único cambio real hecho sobre Mobile en este periodo (pantallas de recuperación de contraseña) corrige un defecto reportado por la auditoría externa, no corresponde al diseño experimental de 8.3.1, y por eso no se documenta aquí.
@@ -2270,9 +2305,27 @@ El `nurse_id` persistido coincide con el id del usuario autenticado por su token
 
 ![Listado de signos vitales tras registrar uno nuevo autenticado como e2e.nurse](assets/chapter-8/tb-us-08-vital-sign-recorded.jpg)
 
-**Cobertura de pruebas.** La prueba `AuditLogsControllerTest.shouldUseAuthenticatedUsernameInsteadOfClientSuppliedActor` verifica explícitamente este comportamiento para el bounded context de auditoría. La suite completa del backend (123 pruebas, JUnit 5 + Mockito + Cucumber) pasa sin fallos tras el cambio (`./mvnw test` → 0 failures, 0 errors en todos los módulos).
+**Cobertura de pruebas.** La prueba `AuditLogsControllerTest.shouldUseAuthenticatedUsernameInsteadOfClientSuppliedActor` verifica explícitamente este comportamiento para el bounded context de auditoría. La suite completa del backend del PR #16 pasa sin fallos: **121 pruebas**, 0 fallos y 0 errores, verificado el 30/11/2026 ejecutando `mvn test` sobre `fae456b` con JDK 26. Una versión anterior de este informe indicaba 123.
 
-**Estado de integración.** El cambio está en el Pull Request #16 (`fix/forgot-password-and-actor-attribution` → `deploy/render-docker`), sin conflictos de merge, pendiente de que corra el check `build-and-test` requerido por la rama protegida y de su revisión por el equipo.
+**Estado de integración.** [Backend PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16) (`fix/forgot-password-and-actor-attribution` → `deploy/render-docker`) tiene el check `build-and-test` **aprobado** y la aprobación de un revisor, pero **todavía no está integrado**. El orden acordado es integrar primero [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) y después actualizar el PR #16. Los conflictos entre ambos (`AlertsController` y los tres *assemblers* de alertas) ya se reconciliaron en local: se conserva la versión del PR #17 para el flujo de alertas y se mantienen todos los cambios propios del PR #16 (recuperación de contraseña, Brevo, signos vitales, audit logs). El resultado pasa 140/140 pruebas. Falta subirlo al PR, que el CI lo apruebe y hacer el merge.
+
+#### TB-US-07 y TB-US-08: atención y cierre seguro de alertas con auditoría transaccional
+
+**Estado.** [Backend PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) (`fix/alerts-authenticated-attend-close` → `deploy/render-docker`), CI aprobado (`mvn test` 140/140, `mvn package` correcto). **Pendiente de aprobación de un revisor (rama protegida), merge y despliegue en Render.**
+
+**Causa raíz corregida.** El backend desplegado exigía `attendedBy`, `closedBy` y `triggeredBy` en el cuerpo, mientras que el frontend ya no los enviaba: atender devolvía 500, cerrar 400 y crear alerta 400. Además, el contrato anterior permitía **falsificar el actor** (`{"attendedBy":"otro.usuario"}` se guardaba tal cual).
+
+**Implementación.**
+- **Actor desde la autenticación:** `attendedBy`, `closedBy` y `triggeredBy` se toman del usuario autenticado y se verifican contra el repositorio de usuarios de IAM. Si el usuario no está registrado, la respuesta es 401.
+- **Protección contra falsificación:** los campos de actor enviados por el cliente se ignoran (`@JsonIgnoreProperties(ignoreUnknown = true)`); *atender* no tiene cuerpo.
+- **Permisos:** NURSE, DOCTOR y ADMIN atienden; solo DOCTOR y ADMIN cierran (reglas URL existentes más `@PreAuthorize`).
+- **Motivo de cierre:** obligatorio, se recortan los espacios, máximo 255 caracteres. No se puede cerrar dos veces (422).
+- **Auditoría transaccional:** cada acción escribe **una** entrada en `audit_logs` dentro de la misma transacción que el cambio de estado; si falla la auditoría, se revierte también el cambio de la alerta.
+  - Campos: `entityType=ALERT`, `entityId` = ID real de la alerta, `patientId`, `performedBy` = usuario autenticado, `performedAt`.
+  - Metadatos: evento, estado previo y nuevo, `actorUserId` y, en el cierre, `closedBy`, `closedAt` y `resolutionNotes`.
+  - El cierre usa `actionType=UPDATE` con `event=ALERT_CLOSED`, porque en MySQL de producción `action_type` es un ENUM nativo que `ddl-auto=update` no amplía.
+
+**Cobertura de pruebas.** `AlertEndpointsIntegrationTest` (14 pruebas: HTTP, Spring Security con JWT real y H2) y 5 pruebas unitarias nuevas en `AlertCommandServiceImplTest`. Cubren TC-07-01…TC-07-03 y TC-08-01…TC-08-03. Detalle y capturas locales en [`evidence/EC-07-cierre-seguro-alertas.md`](evidence/EC-07-cierre-seguro-alertas.md).
 
 ### 8.3.3.6. Team Collaboration Insights
 

@@ -35,8 +35,8 @@ backend log: org.springframework.web.HttpMediaTypeNotSupportedException: Content
 
 ## 3. Corrección
 
-- **Backend** (PR https://github.com/NursePulse/Backend-NursePulse/pull/17 → `deploy/render-docker`): el actor se obtiene del usuario autenticado y se verifica contra IAM; `attend` no lleva cuerpo; el cierre exige un motivo de entre 1 y 255 caracteres (tras recortar espacios); se mantienen los permisos NURSE / DOCTOR / ADMIN. La auditoría se escribe en backend, en la misma transacción, con el ID real de la alerta.
-- **Frontend** (PR https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6 → `main`): `attend` envía `{}`. Se añade un diálogo de confirmación con motivo obligatorio y se elimina la auditoría duplicada desde el cliente. Se añade el filtro *Cerradas* y se muestran el responsable y la fecha en las tarjetas.
+- **Backend** ([PR #17](https://github.com/NursePulse/Backend-NursePulse/pull/17) → `deploy/render-docker`; se relaciona con [PR #16](https://github.com/NursePulse/Backend-NursePulse/pull/16)): el actor se obtiene del usuario autenticado y se verifica contra IAM; `attend` no lleva cuerpo; el cierre exige un motivo de entre 1 y 255 caracteres (tras recortar espacios); se mantienen los permisos NURSE / DOCTOR / ADMIN. La auditoría se escribe en backend, en la misma transacción, con el ID real de la alerta.
+- **Frontend** ([PR #6](https://github.com/NursePulse/Application-Web-Nurse-Pulse/pull/6) → `main`): `attend` envía `{}`. Se añade un diálogo de confirmación con motivo obligatorio y se elimina la auditoría duplicada desde el cliente. Se añade el filtro *Cerradas* y se muestran el responsable y la fecha en las tarjetas.
 
 ## 4. Evidencia funcional (local, versiones corregidas)
 
@@ -74,18 +74,28 @@ Comprobaciones negativas por API (local): una enfermera que intenta cerrar recib
 
 ## 6. Casos de prueba
 
-"PASS (auto)" significa que el caso se ejecutó como prueba automatizada y pasó. "PASS (local E2E)" significa que se ejecutó en el navegador contra las aplicaciones corregidas en local. Ningún caso se ha verificado aún en producción.
+Niveles de evidencia, que se documentan por separado:
+- **Auto:** prueba automatizada ejecutada (`mvn test` / `npm test`).
+- **Local:** E2E en navegador o API contra las aplicaciones corregidas en local, con datos sintéticos.
+- **Producción:** pendiente en todos los casos hasta el merge y el despliegue.
+- **Participantes:** no aplica a estos casos funcionales. La validación con usuarios (EC-07) y el TAR (EC-08) siguen pendientes.
 
-| Caso | Descripción | Prueba(s) | Resultado | Producción |
-|---|---|---|---|---|
-| TC-07-01 | Atender una alerta OPEN: pasa a ATTENDED con actor y hora del servidor | `AlertEndpointsIntegrationTest.nurseAttendsOpenAlertWithJwtAndNoBody`, `alert-list.spec` (Attend…) | PASS (auto) · PASS (local E2E) | Pendiente |
-| TC-07-02 | Cierre con confirmación y motivo válido (DOCTOR/ADMIN): CLOSED con `closedBy`, `closedAt` y motivo | `doctorClosesAlertWithValidReason`, `adminClosesAlertWithValidReason`, `alert-list.spec` (Confirm…) | PASS (auto) · PASS (local E2E) | Pendiente |
-| TC-07-03 | Sin motivo, cancelación o sin permiso: no se cierra | `invalidReasonsAreRejected`, `nurseCannotCloseAlerts`, `alertCannotBeClosedTwice`, `alert-list.spec` (Cancel…, nurse…) | PASS (auto) · PASS (local E2E) | Pendiente |
-| TC-08-01 | La auditoría registra el ID real, el responsable, la fecha y hora, la acción y el motivo, sin duplicados | `dataPersistsAndAuditTrailIsComplete`, `AlertCommandServiceImplTest.closeWritesOneAuditEntry…` | PASS (auto) · PASS (local E2E) | Pendiente |
-| TC-08-02 | No se puede falsificar el actor mediante el payload | `actorCannotBeForgedThroughThePayload`, `tokenForUnknownUserIsRejected` | PASS (auto) · PASS (API local) | Pendiente |
+Ninguna prueba local se presenta como prueba de producción.
+
+| Caso | Descripción | Pruebas automatizadas | Auto | Local | Producción |
+|---|---|---|---|---|---|
+| TC-07-01 | Cierre sin motivo o solo con espacios: no se puede confirmar y el estado no cambia | `AlertEndpointsIntegrationTest.invalidReasonsAreRejected`; `alert-list.spec` (Resolve opens… Confirm disabled…); `notification.store.spec` (rejects an empty reason…) | PASS | PASS (captura 04a; *Confirmar* deshabilitado con motivo vacío y con espacios) | Pendiente |
+| TC-07-02 | Cancelar el cierre: no se envía `PATCH /close` y la alerta conserva su estado | `alert-list.spec` (Cancel closes the dialog without any request…) | PASS | PASS (captura 05; 0 peticiones `/close`, sigue ATTENDED) | Pendiente |
+| TC-07-03 | Confirmar el cierre con motivo válido: CLOSED con quién cerró, fecha, hora y motivo; una sola entrada de auditoría | `doctorClosesAlertWithValidReason`, `adminClosesAlertWithValidReason`, `alertCannotBeClosedTwice`, `dataPersistsAndAuditTrailIsComplete`; `alert-list.spec` (Confirm sends only the trimmed reason…) | PASS | PASS (capturas 04b, 06, 07; `eventCount` 2 = 1 atender + 1 cerrar) | Pendiente |
+| TC-08-01 | Usuario autenticado: NURSE atiende, DOCTOR cierra y los actores registrados coinciden con las cuentas autenticadas | `nurseAttendsOpenAlertWithJwtAndNoBody`, `dataPersistsAndAuditTrailIsComplete`; `AlertCommandServiceImplTest` (audit entries) | PASS | PASS (`attendedBy=nurse.synthetic`, `closedBy=doctor.synthetic`, auditoría con los mismos actores) | Pendiente |
+| TC-08-02 | Permisos: NURSE cierra → 403; sin autenticación → 401; la alerta no se modifica | `nurseCannotCloseAlerts`, `unauthenticatedRequestsAnswer401`, `tokenForUnknownUserIsRejected`; `alert-list.spec` (a nurse does not see the closure action…) | PASS | PASS (API: 403 y 401; la alerta sigue ATTENDED) | Pendiente |
+| TC-08-03 | Falsificación de actor: el backend ignora `attendedBy`/`closedBy`/`triggeredBy` del payload y la auditoría usa la identidad del token | `actorCannotBeForgedThroughThePayload` | PASS | PASS (API: `{"attendedBy":"someone.else"}` → se guarda `nurse.synthetic`) | Pendiente |
+| Adicional | Sin auditoría duplicada; datos persistidos al volver a consultar la API | `dataPersistsAndAuditTrailIsComplete`, `alertCannotBeClosedTwice`; `notification.store.spec` (does not register a client-side audit entry…) | PASS | PASS (`GET /alerts/1` y `GET /audit-logs/entities/ALERT/1`) | Pendiente |
+
+**Paquetes de evidencia:** EV-07 (EC-07: TC-07-01 a TC-07-03) y EV-08 (EC-08: TC-08-01 a TC-08-03). Hay que verificar estos IDs contra el tracker `NursePulse_Experiment_Evidence_Tracker_EC07_EC11_review.xlsx` antes de la entrega.
 
 ## 7. Pendiente
 
-1. Fusionar el PR backend #17 en `deploy/render-docker` y el PR frontend #6 en `main`, y esperar el despliegue de Render y Vercel.
+1. Aprobar e integrar el PR backend #17 en `deploy/render-docker`. Después, actualizar y fusionar el PR #16 (la reconciliación ya está probada en local, 140/140). Desplegar en Render. Integrar el PR frontend #6 en `main` y esperar el despliegue de Vercel.
 2. Repetir en producción el procedimiento de la sección 4 con cuentas de prueba y guardar las capturas.
 3. Las métricas experimentales de EC-07 (tasa de cierre indebido con participantes) y el TAR de EC-08 siguen **pendientes de medición** (sección 8.4).
