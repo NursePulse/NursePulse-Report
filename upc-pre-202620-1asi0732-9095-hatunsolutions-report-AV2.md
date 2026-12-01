@@ -282,6 +282,9 @@ Durante el Avance 1, el equipo de NursePulse organizó la elaboración del infor
     - [6.3.1. Diseño de Entrevista](#631-diseño-de-entrevista)
     - [6.3.2. Registro de entrevistas](#632-registro-de-entrevistas)
     - [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)
+  - [6.4. Auditoría de Experiencias de Usuario](#64-auditoría-de-experiencias-de-usuario)
+    - [6.4.1. Auditoría realizada](#641-auditoría-realizada)
+    - [6.4.2. Auditoría recibida](#642-auditoría-recibida)
 - [Capítulo VII: DevOps Practices](#capítulo-vii-devops-practices)
   - [7.1. Continuous Integration](#71-continuous-integration)
     - [7.1.1. Tools and Practices.](#711-tools-and-practices)
@@ -6502,6 +6505,364 @@ La falta de filtros directos o pestañas por nivel de severidad (Crítica, Moder
 Se recomienda rediseñar el encabezado de la consola de alertas agregando pestañas de acceso rápido o chips de filtrado persistentes según la severidad del evento (*Crítica*, *Moderada*, *Leve*) y por habitación/piso asignado, ocultando por defecto las alertas ya atendidas o informativas para concentrar la atención del usuario en los pacientes en riesgo.
 
 <div style="page-break-before: always;"></div>
+
+## 6.4. Auditoría de Experiencias de Usuario
+
+### 6.4.1. Auditoría realizada
+
+#### Auditoría del informe InCleanHome (Climtim)
+
+| Dato | Detalle |
+|---|---|
+| Equipo auditado | Equipo Climtim (producto InCleanHome) |
+| Perfil del auditor | Nurse Pulse |
+| Fecha y versión | 24 de noviembre de 2026 |
+| Alcance | Capítulo VIII completo (8.1 a 8.3) + auditoría técnica por muestreo de Negocio, Requisitos, Arquitectura/DDD, Ética (SO4), Scrum/Git, Pruebas y DevOps (Caps. I–VII) |
+
+##### 1. Resumen ejecutivo
+
+El Capítulo VIII tiene una buena base conceptual: sigue una cadena lógica clara (situación actual → supuestos → preguntas → backlog → Experiment Cards → hipótesis) y cada paso se conecta con el anterior. Los puntos fuertes están en el planteamiento y la trazabilidad de códigos. Los puntos débiles están en el diseño experimental (secciones 8.2.2 a 8.2.6), donde faltan cálculos estadísticos, existen contradicciones directas entre secciones y una subsección clave está vacía.
+
+**Lectura ejecutiva como auditor externo:** si hoy un compañero quisiera ejecutar los experimentos con este informe, no sabría cuántos usuarios necesita, cuánto tiempo correrlo, qué grupo es el de control ni qué método usar. Adicionalmente, al ampliar la auditoría a los Capítulos I al VI con mirada de Ingeniería de Software, surgieron brechas críticas de coherencia técnica y ética (Student Outcome 4): un modelo de ingresos por comisión incompatible con la ausencia de pagos, métricas ficticias en la Landing Page, una brecha fuerte entre el Sprint Backlog completado y los commits registrados en GitHub, y módulos críticos de prioridad Alta sin cobertura de pruebas unitarias.
+
+| Alcance auditado | Alta | Media | Baja | Total |
+|---|---:|---:|---:|---:|
+| Capítulo VIII (Experiment-Driven Development: A1–P2) | 9 | 14 | 5 | 28 |
+| Otras secciones — Muestreo inicial (Índice, Entrevistas, PRs, Monitoreo: Q1–U1) | 1 | 5 | 1 | 7 |
+| Auditoría técnica ampliada (Negocio, DDD, Ética SO4, Scrum/Git, Pruebas: V1–Y3) | 4 | 8 | 3 | 15 |
+| **Total informe completo** | **14** | **27** | **9** | **50** |
+
+**1.1 Estado por sección del Capítulo VIII**
+
+| Sección | Estado | Comentario breve |
+|---|---|---|
+| 8.1.1 As-Is Summary | Aceptable | Buena síntesis; la muestra es muy chica (3 + 3) y se reporta con porcentajes. |
+| 8.1.2 Raw Material | Sólido | Supuestos, gaps, ideas y claims bien separados y vinculados a US. |
+| 8.1.3 Preguntas | Aceptable | Buen uso de belief-led/exploratorias; varias preguntas juntan dos efectos. |
+| 8.1.4 Question Backlog | Aceptable | Puntaje transparente; muchos empates y rúbrica poco definida. |
+| 8.1.5 Experiment Cards | Necesita ajustes | Formato claro, pero hay sesgos de medición, ética (Card 3) y muestra no definida. |
+| 8.2.1 Hipótesis | Aceptable | Claras; falta redactar H0/H1 por hipótesis y separar H3. |
+| 8.2.2 Domain Business Metrics | Incompleto | Sección vacía pese a ser referenciada desde 8.2.7. |
+| 8.2.3 / 8.2.4 Medidas y condiciones | Necesita ajustes | Contradicen el grupo de control aleatorio declarado en las Experiment Cards. |
+| 8.2.5 Escala y decisiones | Incompleto | Sin cálculo de tamaño de muestra, poder estadístico ni umbrales numéricos. |
+| 8.2.6 Selección de métodos | Rehacer | Compara herramientas de analítica/rendimiento, no métodos de experimentación. |
+| 8.2.7 KPIs y métricas | Aceptable | Bien organizado (primario/secundario); referencias cruzadas rotas hacia 8.2.2 y 8.2.5. |
+| 8.2.8 Tracking Plan | Necesita ajustes | Falta experiment_id/variante, eventos 2FA/FAQ y base legal de consentimiento. |
+| 8.3.1 To-Be User Stories | Sólido | Historias completas con escenarios Gherkin; mejorar formato y separar medición. |
+| 8.3.2 To-Be Product Backlog | Aceptable | Buenas dependencias y sumas (48 SP); orden no sigue a los experimentos; falta plan de ejecución. |
+| Conclusiones y Bibliografía | Necesita ajustes | Genéricas y sin fuentes de experimentación controlada, estadística ni normativa. |
+
+##### 2. Alcance, método y criterios de auditoría
+
+**Qué se revisó a fondo:** todo el Capítulo VIII (secciones 8.1.1 a 8.3.2), incluidas las 4 Experiment Cards, hipótesis, medidas, condiciones, escala, métodos, KPIs, tracking plan, To-Be User Stories y To-Be Product Backlog, además de las Conclusiones y la Bibliografía.
+
+**Qué se revisó por muestreo técnico:** Índice, Student Outcome 4 (pp. 8–15), Lean UX y análisis competitivo (Cap. I–II), entrevistas de needfinding, Personas, Empathy Maps e Impact Mapping (Cap. II–III), User Stories y Product Backlog (Cap. III), Style Guidelines, UI/Mockups, Arquitectura DDD y Diccionario de Clases (Cap. IV), Sprint Backlog y Team Collaboration Insights (Cap. V), pruebas unitarias móviles, revisiones de código y entrevistas de validación (Cap. VI), y monitoreo continuo (Cap. VII).
+
+**Qué quedó fuera de alcance:** no se ejecutó el código fuente, las suites de pruebas ni los pipelines en vivo, y no se realizaron pruebas dinámicas sobre los entornos desplegados (Vercel, Render, APK). Los números de pruebas y CI corresponden a lo declarado en el informe. Para cubrir ese frente, el punto 8 propone una hoja de ruta de auditoría en vivo.
+
+**2.1 Criterios y estándares de referencia**
+
+| Código | Estándar / Marco de referencia | Aplicación en esta auditoría |
+|---|---|---|
+| EDD-EXP | Experimentación Controlada (Kohavi et al. / 1ASI0732) | Validez interna, aleatorización, cálculo de muestra, métricas primarias/guardrails y no anticipación de resultados (Cap. VIII). |
+| ABET-SO4 | ABET EAC Student Outcome 4 (Ética y responsabilidad) | Veracidad de información pública, no discriminación en filtros, consentimiento informado y seguridad de grupos de control. |
+| REQ-TRAZ | Trazabilidad de Requisitos e Ingeniería de Negocio | Coherencia entre modelo de negocio, entrevistas, Personas, User Stories, Product Backlog y evidencias de implementación. |
+| ARQ-DDD | Diseño de Software, DDD e ISO/IEC 25010 | Tipado de invariantes de dominio, concurrencia, paridad funcional Web/Móvil, usabilidad y seguridad en documentación. |
+| SCM-AGILE | Gestión Ágil (Scrum) y SCM (GitFlow / GitHub) | Correspondencia entre Work-Items completados, estructura de Sprints, trazabilidad de commits y revisiones de Pull Requests. |
+| QA-TEST | Verificación, Validación y Cobertura de Pruebas | Cobertura de módulos críticos de prioridad Alta, balance entre casos positivos/negativos/límite y datos alineados al dominio. |
+| PRIV-PERU | Ley N.° 29733 (LPDP Perú) y Privacidad por Diseño | Consentimiento explícito, base legal, minimización, pseudonimización y retención de datos en tracking web y móvil. |
+
+**2.2 Escala de severidad y esfuerzo**
+
+- **Severidad:** Alta = impide ejecutar/interpretar el experimento, rompe la viabilidad técnica o compromete seriamente la ética/credibilidad del informe. Media = genera confusión, sesgo, inconsistencia o deuda técnica corregible con esfuerzo acotado. Baja = mejora de claridad, precisión o formato.
+- **Esfuerzo estimado:** Bajo = corrección documental o de formato (< 2 horas). Medio = requiere recalcular, rediseñar una sección, añadir pruebas o ajustar código puntual (0,5 a 2 días). Alto = implica trabajo de campo nuevo, rediseño arquitectónico o implementación de infraestructura (> 2 días).
+
+##### 3. Lo que está bien (conviene mantener)
+
+- **Cadena de trazabilidad en Cap. VIII:** cada Experiment Card remite a su BLQ, sus User Stories (US32 a US43), sus hipótesis y sus KPIs con códigos consistentes (K1.1 a K4.4).
+- **Priorización transparente:** el Question Backlog muestra su cálculo (confianza, riesgo, impacto, interés) y las sumas aritméticas son correctas.
+- **Madurez al identificar riesgos:** cada Experiment Card declara un «riesgo principal» realista (poco volumen, falta de línea base, bloqueo de usuarios legítimos).
+- **Separación de preguntas:** se distinguen preguntas belief-led de exploratorias, y estas últimas tienen un destino concreto (entrevistas y tracking).
+- **Privacidad base y KPIs sanos:** las reglas del tracking plan excluyen contraseñas, tokens, direcciones y mensajes, y los KPIs evitan métricas de vanidad.
+- **Backlog To-Be bien estructurado:** las To-Be User Stories incluyen escenarios de aceptación completos, y el backlog suma correctamente (48 SP) explicando dependencias.
+- **Honestidad con lo pendiente:** el equipo reconoce explícitamente que el PR de US39 sigue abierto y que aún no cuentan con datos de uso real.
+- **Arquitectura DDD limpia (Cap. IV):** buena separación entre identidad (IAM/User) y perfiles de negocio (ClientProfile/WorkerProfile), evitando acoplamiento entre agregados mediante referencias por ID.
+- **Convenciones de código consistentes (Cap. V):** estándares de nomenclatura y organización modular bien definidos en inglés a través de Vue 3, ASP.NET Core (.NET 9) y Kotlin/Jetpack Compose.
+
+##### 4. Hallazgos del Capítulo VIII (foco de la auditoría)
+
+Se mantienen íntegros los 28 hallazgos originales (A1–P2), enriquecidos con su criterio de referencia, ubicación y esfuerzo estimado para facilitar la priorización.
+
+**4.1 — 8.1.1 As-Is Summary**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| A1 | p. 435 · EDD-EXP | La evidencia sale de 3 + 3 entrevistas y se reporta como «100 %» o «66.7 %». Con n = 3, un porcentaje da una falsa sensación de precisión. Las edades (20–24 y 20–31) dejan fuera a clientes de otras edades. | Media | Bajo | Reportar como conteos («3 de 3», «2 de 3»), declarar la limitación de muestra y diversificar entrevistados antes de usar estos datos como línea base. |
+
+**4.2 — 8.1.2 Raw Material**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| B1 | p. 435–438 · EDD-EXP | Los supuestos y los claims se repiten casi igual (ej.: Supuesto 1 y Claim 1) y no se indica cuál es el más riesgoso si resulta falso. El Supuesto 4 se apoya en «una sola entrevista de validación» (n = 1). | Baja | Bajo | Clasificar cada supuesto por nivel de riesgo y nivel de evidencia, y no sustentar un supuesto con una sola entrevista. |
+
+**4.3 — 8.1.3 Experiment-Ready Questions**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| C1 | p. 438 · EDD-EXP | Varias preguntas belief-led juntan dos efectos a la vez (BLQ01: tiempo y reservas; BLQ02: calificaciones y cancelaciones). Así es difícil decidir qué métrica manda si una sube y la otra no. | Media | Bajo | Aplicar la regla: una pregunta = una métrica primaria. Pasar los efectos adicionales a métricas secundarias o guardrails. |
+| C2 | p. 438 · EDD-EXP | La técnica 5W+H se aplica solo a 2 comportamientos (sugerencia por cercanía y reseñas). No se aplica a seguridad ni a reclamos, que son 2 de las 4 Experiment Cards. | Baja | Bajo | Extender 5W+H a 2FA/límite de intentos y a reclamos para revelar premisas ocultas antes de experimentar. |
+
+**4.4 — 8.1.4 Question Backlog**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| D1 | p. 438 · EDD-EXP | La escala de 1 a 3 genera muchos empates (tres preguntas con 11, tres con 9, dos con 8) y no se explica el desempate. Tampoco queda claro cómo se interpreta «confianza»: ¿más evidencia sube o baja la prioridad? | Media | Bajo | Definir una rúbrica explícita para los niveles 1, 2 y 3 (incluyendo el sentido de «confianza») y establecer una regla de desempate. |
+| D2 | p. 438, 454 · REQ-TRAZ | BLQ06 «queda para la siguiente iteración», pero su historia US41 aparece en el backlog To-Be en el puesto 6 (antes de US32 y US33). Se desechó el experimento, pero no se aclara si la funcionalidad se desarrolla igual. | Media | Bajo | Aclarar explícitamente si US41 se implementa sin experimento o moverla al final del backlog To-Be. |
+
+**4.5 — 8.1.5 Experiment Cards**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| E1 | p. 438 · EDD-EXP | Card 1 junta tres intervenciones (distintivo de verificada, historial y recordatorio). Si suben las calificaciones, no se sabrá cuál lo causó. Además, un recordatorio sube reseñas sin implicar mayor «confianza». | Alta | Medio | Separar el recordatorio del distintivo/historial en dos variantes o reformular la pregunta para medir exactamente lo intervenido. |
+| E2 | p. 438 · ABET-SO4 | Card 3 tiene tres fallos críticos: (1) la métrica primaria son reportes de «acceso no reconocido» (US40), función que no existe en control; (2) reducir 90 % es inmedible si hay casi cero incidentes; (3) dejar a control sin seguridad plantea un dilema ético (SO4). | Alta | Medio | Medir con logs del sistema en ambos grupos (ej.: intentos fallidos por cuenta), fijar una meta observable y evaluar despliegue gradual en lugar de A/B sin protección. |
+| E3 | p. 438 · EDD-EXP | Card 4: aleatorizar por usuario es poco viable porque un solo administrador atiende todos los reclamos y el volumen es bajo. Además, no existe línea base de tiempos. | Media | Medio | Usar comparación antes/después registrando primero la línea base con US36, o asignar por periodos, declarando el límite estadístico. |
+| E4 | p. 438 · EDD-EXP | Card 2: la métrica primaria es el tiempo hasta que el prestador acepta (depende de la conducta del prestador, no de la sugerencia). Además, la pregunta menciona «retención» y nunca se mide. | Media | Bajo | Medir el tiempo hasta que el cliente confirma la reserva o selecciona un prestador, y quitar «retención» de la pregunta o definir su métrica. |
+| E5 | p. 438–439 · REQ-TRAZ | El texto de «Pregunta asociada» de las tarjetas no coincide con el de las BLQ del backlog (mencionan «retención», «soporte automatizado», «satisfacción»). Parecen restos de una versión previa. | Media | Bajo | Unificar exactamente el texto de las preguntas en 8.1.3, 8.1.4, 8.1.5, 8.2.3 y 8.2.4. |
+| E6 | p. 438 · EDD-EXP | Ninguna tarjeta indica duración, tamaño de muestra ni métricas de resguardo (guardrails). Los criterios de éxito (30 %, 15 %, 25 %, 20 %, 90 %, 35 %) no se justifican y no hay línea base. | Alta | Medio | Agregar a cada tarjeta: duración estimada, muestra mínima, guardrails (ej.: cancelaciones o falsos bloqueos) y justificación de cada umbral. |
+
+**4.6 — 8.2.1 a 8.2.6 Diseño del Experimento**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| F1 | 8.2.1, p. 438 · EDD-EXP | Se dice que la hipótesis nula es «no hay cambio», pero no se redacta H0/H1 por cada hipótesis. H3 une dos umbrales con «y» (90 % menos accesos y 40 % de adopción), generando ambigüedad si solo cumple uno. | Baja | Bajo | Redactar H0 y H1 formales por cada hipótesis y dividir H3 en dos sub-hipótesis o definir regla de cumplimiento. |
+| G1 | 8.2.2, p. 438 · EDD-EXP | La sección 8.2.2 Domain Business Metrics está completamente vacía. Aun así, 8.2.7 afirma que ahí están las «definiciones completas» de K1.1 a K4.4. | Alta | Medio | Completar 8.2.2 con nombre, definición, fórmula matemática, fuente de datos, unidad y frecuencia de cada métrica. |
+| H1 | 8.2.3, p. 438 · EDD-EXP | Las medidas se describen como «antes y después», mientras las Experiment Cards hablan de grupo de control aleatorio. Son diseños incompatibles. Tampoco indican unidad, ventana de tiempo ni fórmula. | Alta | Medio | Elegir un solo diseño por experimento (A/B o antes/después) y reflejarlo consistentemente en tarjetas, medidas, condiciones y escala. |
+| I1 | 8.2.4, p. 439 · EDD-EXP | La «condición de control» redactada es en realidad la hipótesis nula («no habrá cambio»). No describe quién integra el grupo, cómo se asigna ni qué experiencia recibe. | Alta | Bajo | Especificar para cada tarjeta: población de control, método de asignación (% tráfico / aleatorización) y experiencia exacta del usuario. |
+| J1 | 8.2.5, p. 440 · EDD-EXP | No existe ningún cálculo: faltan tamaño de muestra, nivel de significancia (α), poder estadístico (1-β) y duración estimada. 8.2.7 remite erróneamente aquí para «la cantidad de datos necesaria». | Alta | Medio | Calcular muestra mínima por grupo (ej.: α = 0,05, poder = 0,80) a partir de una línea base estimada y proyectar duración en semanas según tráfico. |
+| J2 | 8.2.5, p. 440 · ABET-SO4 | La tabla de decisión marca una «X» sin explicar el criterio ni definir rangos numéricos para Desfavorable/Aceptable/Ideal/Excelente. Marcar la escala antes de correr el experimento anticipa resultados. | Media | Bajo | Definir rangos numéricos objetivos por hipótesis y dejar la columna de resultado en blanco hasta ejecutar el experimento. |
+| K1 | 8.2.6, p. 443 · EDD-EXP | Compara Google Analytics, Catchpoint, RedLine13 y Lighthouse (herramientas de analítica, monitoreo y rendimiento), no métodos de experimentación. Tampoco concluye qué se seleccionó. | Alta | Medio | Rehacer la tabla comparando métodos (A/B con feature flags, antes/después, pruebas de usabilidad, entrevistas, consultas SQL) y concluir la elección. |
+
+**4.7 — 8.2.7 y 8.2.8 Analítica y Tracking Plan**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| L1 | 8.2.7, p. 444 · EDD-EXP | Metas y KPIs bien ordenados, pero remiten a 8.2.2 (vacía) y 8.2.5 (sin cálculos). Además, casi todos los KPIs provienen de la BD PostgreSQL, sin justificar qué aporta Google Analytics. | Media | Bajo | Reparar las referencias cruzadas y justificar el rol de GA (eventos de interfaz/funnel) o descartarlo si no aporta valor real. |
+| M1 | 8.2.8, p. 444 · EDD-EXP | Faltan eventos de tracking para 2FA, intentos fallidos de login, FAQ y recordatorio de reseña. Tampoco incluye experiment_id ni variant como propiedades comunes, pese a que US43 lo exige. | Media | Bajo | Añadir experiment_id y variant como propiedades globales en todos los eventos e incorporar los eventos faltantes de G3 y G4. |
+| M2 | 8.2.8, p. 444 · PRIV-PERU | Las reglas de privacidad son buenas, pero omiten consentimiento del usuario, referencia a la Ley N.° 29733 (LPDP Perú), pseudonimización de IDs y periodo de retención. | Media | Bajo | Incorporar cláusula de consentimiento, base legal (Ley 29733), pseudonimización del user_id y política de retención de eventos. |
+| M3 | 8.2.8, p. 444 · ARQ-DDD | Las propiedades del plan aparecen como «sugeridas», sin tipo de dato, obligatoriedad, ejemplo de payload JSON, convención de nombres ni responsable de implementación. | Baja | Bajo | Convertirlo en especificación técnica: nombre (snake_case), tipo, requerido (Sí/No), ejemplo JSON y capa responsable (Web/Móvil/API). |
+
+**4.8 — 8.3 Experimentation, Conclusiones y Bibliografía**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| N1 | 8.3.1, p. 446 · REQ-TRAZ | Las historias Gherkin son completas, pero cada escenario está redactado en un solo párrafo corrido (difícil de leer) y mezclan lógica de negocio con instrumentación. Faltan criterios no funcionales. | Baja | Bajo | Formatear un Dado/Cuando/Entonces por línea, separar la telemetría en historias técnicas o subsección aparte y sumar criterios de rendimiento/accesibilidad. |
+| O1 | 8.3.2, p. 454 · SCM-AGILE | El orden del backlog To-Be ignora dependencias experimentales: US35 (Card 1) va tras US33; US40 (métrica primaria de Card 3) está en el puesto 10; US41 (sin experimento) va antes que US32/US33. US39 depende de un PR abierto. | Media | Bajo | Agrupar y ordenar el backlog por experimento listo para ejecutar y marcar explícitamente US39 como dependencia bloqueante. |
+| O2 | 8.3, p. 446 · EDD-EXP | La sección 8.3 se titula «Experimentation» pero carece de plan operativo de ejecución: no hay cronograma, responsables, criterios de parada (kill-switch), plan de reversión ni protocolo de análisis. | Alta | Medio | Añadir una subsección de Plan de Ejecución con calendario, responsables de activación/reversión, reglas de parada temprana y formato de reporte. |
+| P1 | p. 457 · REQ-TRAZ | Las conclusiones son genéricas y no sintetizan decisiones concretas del Cap. VIII (las 4 cards, metas, bloqueos ni riesgos remanentes). | Media | Bajo | Redactar una conclusión específica por experimento (hipótesis prioritaria, riesgo principal y siguiente paso concreto). |
+| P2 | p. 457 · EDD-EXP | La bibliografía incluye solo 7 referencias, mayormente de gestión de proyectos (Monday, MS Project, PMBOK, Atlassian). Faltan fuentes de experimentación, estadística, OWASP y Libro de Reclamaciones. | Media | Bajo | Incorporar bibliografía técnica: Kohavi et al. (Trustworthy Online Controlled Experiments), OWASP ASVS/Top 10, Ley 29733 y Reglamento del Libro de Reclamaciones (Indecopi). |
+
+##### 5. Hallazgos en otras secciones del informe (Capítulos I al VII)
+
+Esta sección consolida los 7 hallazgos del muestreo inicial (Q1–U1) e incorpora 15 nuevos hallazgos técnicos de Ingeniería de Software (V1–Y3) detectados al auditar los Capítulos I al VI del informe. Aunque están fuera del Capítulo VIII, impactan directamente la credibilidad, la ética profesional (SO4) y la viabilidad técnica del producto.
+
+**5.1 Índice, formato y Student Outcome (muestreo inicial)**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| Q1 | pp. 8–15, 438 · REQ-TRAZ | En el índice, las secciones 8.1.2 a 8.2.3 figuran todas en la página 438 y la numeración salta de «3.1» a «3.2.1». En la matriz de Student Outcome, «TF1:» aparece vacío en cada fila. | Baja | Bajo | Actualizar/regenerar la tabla de contenido automática, corregir numeración de 3.2 y completar o retirar las filas vacías de TF1. |
+
+**5.2 Negocio, requisitos y trazabilidad de usuarios (Capítulos I–III)**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| V1 | pp. 19, 28, 123, 138, 188 · REQ-TRAZ | Contradicción de modelo de negocio: en 1.2.2.2 y 2.1.1 se declara monetización por «comisión por reserva exitosa», pero 4.9.2, 5.2.4 y la UI advierten que la plataforma NO procesa pagos y el pago es directo entre partes. | Alta | Medio | Alinear el modelo de ingresos con el alcance técnico real (ej.: solo suscripción/membresía de prestadores en el MVP y comisión en fase futura con pasarela). |
+| V2 | p. 90 · REQ-TRAZ | Error de copy-paste en artefacto clave: el diagrama de la sección 3.4 Impact Mapping tiene el encabezado «IMPACT MAP: Impact map Busnotify». | Media | Bajo | Corregir el título del diagrama en UXPressia/fuente a «InCleanHome» y volver a exportar la imagen. |
+| V3 | pp. 33–46 · REQ-TRAZ | Sesgo familiar y alteración de datos en Needfinding: Oscar Vara Velásquez entrevistó a Elvira Vara Velasquez (mismos apellidos). Luego en 2.3.1 pasa a «Elvira Vera». Bianca De la Puente (20 años en entrevista) pasa a 24 años y «de la Fuente» en Persona/Empathy Map, y su cita se contradice («generar confianza es complicado» vs. «es una de mis mejores virtudes»). | Media | Medio | Reemplazar entrevistas a familiares y mantener fidelidad exacta entre registro de entrevistas y artefactos UX (nombres, edades y citas textuales). |
+| V4 | pp. 49, 101, 122, 124 · REQ-TRAZ | Inconsistencia de lenguaje ubicuo: 2.4 define «Service Provider» y el modelo soporta género female/male/other, pero el SEO y la UI web usan solo femenino («Encuentra tu trabajadora ideal», «0/8 trabajadoras»), incluso mostrando a «Victor Cifuentes». | Baja | Bajo | Estandarizar los textos de UI y meta tags a lenguaje neutro/inclusivo («prestador/a de servicios» o «personal del hogar») acorde al Ubiquitous Language. |
+| R1 | pp. 31–38 · EDD-EXP | Needfinding basado en 3 + 3 entrevistas (edades 20–31 años). Útil para exploración inicial, pero insuficiente para afirmar «el 100 %» de los usuarios. | Media | Medio | Declarar explícitamente el alcance exploratorio de la muestra, reemplazar porcentajes por conteos y ampliar el rango etario. |
+
+**5.3 Arquitectura DDD, diseño UI/UX y Ética SO4 (Capítulo IV)**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| W1 | pp. 106–107 · ABET-SO4 | Métricas ficticias en producción: la Landing Page exhibe «+5,000 Clientes satisfechos», «4.9 ★ Calificación promedio», «+30,000 Servicios realizados» y testimonios, mientras el Cap. VIII reconoce que no hay datos de uso real. | Alta | Bajo | Retirar de inmediato cifras y testimonios fabricados (reemplazar por indicadores reales del piloto o propuesta de valor sin métricas inventadas) para cumplir ABET SO4. |
+| W2 | pp. 57, 137 · ABET-SO4 | Riesgo ético de discriminación: US06 y WorkerProfile exponen filtros de búsqueda por edad y género de los prestadores sin justificación de seguridad o consentimiento documentada. | Media | Bajo | Evaluar y justificar en el Student Outcome 4 la pertinencia ética/legal de filtrar trabajadores por edad/género, o reemplazarlos por criterios objetivos (experiencia, verificación, reseñas). |
+| W3 | pp. 57, 101–102, 159 · ARQ-DDD | Paridad rota Web vs. Móvil: US06 define 7 filtros de búsqueda; Web implementa los 7 pero Móvil solo 2 (tipo de servicio y zona). Pese a ello, WI-09 en el Sprint Backlog afirma que Móvil tiene «los mismos filtros» y figura como Done. | Media | Medio | Implementar los filtros faltantes en Android o sincerar el alcance en WI-09 y 4.2.4 documentando la diferencia por plataforma. |
+| W4 | pp. 124, 126–127 · ARQ-DDD | Defectos visibles de UI en capturas de producción: tarifas renderizadas con doble barra («S/. 25//hora») y campo de ganancia vacío («Tu ganancia: S/. (total S/. 60)») en vistas web. | Baja | Bajo | Corregir el formateo de tarifa y el cálculo/renderizado de ganancia en las vistas Vue y actualizar las capturas de evidencia. |
+| W5 | pp. 135–141 · ARQ-DDD | Modelado DDD y concurrencia: horarios (startTime/endTime) y estados (status/role) se tipan como string en lugar de TimeOnly/Enums en los agregados. Además, averageRating y totalServices están desnormalizados sin documentar control de concurrencia. | Media | Medio | Tipar estados/horarios con tipos fuertes o Value Objects en C# y documentar la estrategia de concurrencia (ej.: bloqueo optimista/transacción) al recalcular calificaciones. |
+| W6 | pp. 119, 129 · ARQ-DDD | Exposición de credenciales en documentación: las capturas de 4.6.3 y 4.6.4 muestran en claro el secreto TOTP de respaldo (valor omitido en este informe) y su código QR. | Media | Bajo | Ofuscar o difuminar secretos, QR y correos/teléfonos personales en todas las capturas del informe y rotar cualquier cuenta de prueba expuesta. |
+
+**5.4 Gestión Scrum y colaboración en Git (Capítulo V)**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| X1 | pp. 157–175, 216–217 · SCM-AGILE | Brecha grave entre Sprint Backlog y commits: Ernesto Rodas y Oscar Checa tienen decenas de Work-Items en Done en los 4 productos, pero en 5.2.8 Ernesto figura con «-» (cero commits) en los 4 repos y Oscar solo 1 hash en mobile. Valeria aparece solo en landingpage pese a liderar casi todo el backend de eventos/reclamos. La tabla muestra un único hash por celda en vez de métricas reales. | Alta | Medio | Reemplazar la tabla de 5.2.8 por analíticas reales de GitHub (número de commits, PRs y líneas por autor y repositorio) y sincerar la asignación real en el Sprint Backlog. |
+| X2 | pp. 154–175 · SCM-AGILE | Planificación de Sprints incongruente: la sección 5.2 declara que el proyecto se organizó en 4 Sprints, pero solo documenta un único Sprint 1 de 4 semanas con 119 Story Points y 99 Work-Items (casi el 100 % del backlog). | Media | Bajo | Alinear el texto introductorio con la ejecución real o desglosar la evidencia por los 4 Sprints (incluyendo Sprint Review y Retrospective de cada iteración). |
+
+**5.5 Verificación, pruebas, reviews y monitoreo (Capítulos VI–VII)**
+
+| ID | Ref. / Criterio | Evidencia observada | Severidad | Esfuerzo | Recomendación concreta |
+|---|---|---|---|---|---|
+| Y1 | pp. 71–75, 218 · QA-TEST | Módulos críticos sin pruebas unitarias: el resumen de 6.1 (96 pruebas unitarias) cubre IAM, Profiles, Availability, Booking, Reviews, Messaging y Events, omitiendo por completo Memberships (US21–22) y Claims / Libro de Reclamaciones (US23–25), ambos de prioridad Alta. | Alta | Medio | Añadir suites de pruebas unitarias para los agregados y servicios de Memberships y Claims (aprobación/rechazo, generación de código y transición de estados). |
+| Y2 | pp. 224–252 · QA-TEST | Sesgo a happy path en pruebas móviles (MOB-UT-001 a 021): casi todas verifican únicamente que el repositorio reenvíe un DTO a un FakeApi en casos exitosos; faltan pruebas de errores HTTP (401/403/404/409/500), fallos de red y casos límite. | Media | Medio | Incorporar pruebas negativas y de borde en los repositorios móviles y backend (errores de red, tokens expirados, ratings fuera de 1–5, textos vacíos). |
+| Y3 | pp. 144, 189, 230–232 · QA-TEST | Datos de prueba desfasados: MOB-UT-005 y MOB-UT-006 prueban el registro con acceptedTermsVersion = "v1", cuando la versión vigente definida en 4.9.2 y 5.2.4 es "v3". | Baja | Bajo | Actualizar los fixtures de prueba a la versión vigente (v3) y añadir una prueba negativa que verifique el rechazo ante versiones obsoletas. |
+| S1 | 6.3, pp. 408–411 · QA-TEST | El diseño de entrevistas de validación pide 3–5 personas por segmento y 15–20 min en Web y Móvil, pero se ejecutaron 2 por segmento, de 4–10 min, y solo en Web/Landing (sin probar la app móvil). | Alta | Alto | Completar la muestra mínima incluyendo pruebas de la app móvil Android, o sincerar el alcance ejecutado declarando la desviación. |
+| S2 | 6.3.2, p. 410 · QA-TEST | Inconsistencia de tiempos (duración 4:41 con marcas hasta 7:38), posible sesgo familiar (Oscar Vara entrevistó a «maria vara») y ausencia de métricas por tarea (éxito, tiempo, errores). | Media | Medio | Corregir marcas de tiempo, evitar entrevistar a familiares y registrar matriz de éxito/errores por tarea evaluada. |
+| S3 | 8.1.2 vs. 6.3 · EDD-EXP | El Cap. VIII cita estas entrevistas de validación como sustento de supuestos (Supuesto 4, n = 1), pese a lo reducida que es la muestra. | Media | Bajo | No usar una sola entrevista de validación como respaldo de un supuesto experimental hasta ampliar la muestra. |
+| T1 | 6.2.2, p. 400 · SCM-AGILE | Ningún Pull Request tiene revisión o aprobación registrada y todos siguen abiertos sin fusionar. Además, la tabla afirma que el repo móvil no tiene CI, contradiciendo el Registro de Versiones (TP1). | Media | Bajo | Registrar revisiones y aprobaciones reales de pares en cada PR antes de fusionar, y aclarar el estado efectivo del pipeline CI móvil. |
+| U1 | 7.4, pp. 427–434 · ARQ-DDD | El monitoreo continuo cubre únicamente resultados de CI en GitHub Actions; no existe monitoreo del producto en producción (uptime, tasa de errores 5xx, latencia) ni alertas operativas, dejando los experimentos sin guardrails técnicos. | Media | Medio | Implementar monitoreo básico de producción (ej.: UptimeRobot/Better Stack para API en Render + Sentry para errores en Web/API/Móvil). |
+
+##### 6. Inconsistencias cruzadas entre secciones (resumen rápido)
+
+Estas contradicciones directas entre partes del mismo informe son las que más penalizan en una evaluación externa. Corregirlas antes de la entrega final aporta alto valor con esfuerzo acotado.
+
+| Tema | Lo que dice una sección | Lo que contradice otra sección |
+|---|---|---|
+| Diseño del experimento | 8.1.5: grupo experimental vs. grupo de control aleatorio | 8.2.3: medir «antes y después»; 8.2.4: control = «no habrá cambio» |
+| Texto de preguntas BLQ | 8.1.4: BLQ01–BLQ05 (tiempo, reservas, intentos fallidos…) | 8.1.5 / 8.2.3: «conversión y retención», «soporte automatizado», «satisfacción» |
+| Definición de métricas | 8.2.7: «definiciones completas en 8.2.2» | 8.2.2 está completamente vacía |
+| Tamaño de muestra | 8.2.7: «cantidad de datos se define en 8.2.5» | 8.2.5 no contiene ningún cálculo de muestra ni poder estadístico |
+| Herramienta de medición | 8.2.7: Google Analytics «seleccionada en 8.2.6» | 8.2.6 compara 4 herramientas sin concluir y casi todos los KPIs salen de BD |
+| Modelo de ingresos vs. pagos | 1.2.2.2 / 2.1.1: «comisiones por reserva exitosa» | 4.9.2 / 5.2.4 / UI: la plataforma NO procesa pagos (pago directo entre partes) |
+| Métricas públicas vs. uso real | 4.3.2 Landing Page: «+5,000 clientes», «4.9 ★», «+30,000 servicios» | Cap. VIII: el equipo declara no tener datos de uso real todavía |
+| Paridad de filtros Web/Móvil | 3.2.1 (US06) y 5.2.1 (WI-09 Done): móvil «con los mismos filtros» (7) | 4.2.4: la app móvil solo filtra por tipo de servicio y zona (2 filtros) |
+| Entrevistas vs. Personas/UX | 2.2.2: Elvira Vara (24) y Bianca De la Puente (20) | 2.3.1 / 2.3.4: «Elvira Vera», «Bianca de la Fuente» (24) y cita invertida |
+| Sprint Backlog vs. GitHub | 5.2.1: decenas de WI en Done asignados a Rodas, Checa y Rojas | 5.2.8: Rodas figura con «-» en los 4 repos; Checa y Rojas con 1 repo c/u |
+| Versión de Términos en tests | 4.9.2 / 5.2.4: versión vigente de términos es «v3» | 6.1.1 (MOB-UT-005/006): pruebas unitarias envían «v1» |
+| Plan de validación | 6.3.1: 3–5 personas/segmento, 15–20 min, Web y Móvil | 6.3.2: 2 personas/segmento, 4–10 min, solo Web/Landing |
+| Estado del CI móvil | Registro de versiones (TP1): se implementó pipeline CI móvil | 6.2.2: el repositorio móvil «no tiene CI» |
+
+##### 7. Plan de acción priorizado y matriz de seguimiento
+
+| Prioridad | Acción concreta de corrección | IDs | Esfuerzo | Responsable | Estado |
+|---|---|---|---|---|---|
+| Alta | Retirar métricas/testimonios ficticios de la Landing Page (ética SO4) | W1 | Bajo | | Pendiente |
+| Alta | Completar 8.2.2 Domain Business Metrics (fórmulas, fuentes, unidades) | G1 | Medio | | Pendiente |
+| Alta | Elegir un único diseño experimental y definir bien el grupo de control | H1, I1 | Medio | | Pendiente |
+| Alta | Calcular muestra, duración y umbrales numéricos en 8.2.5 y tarjetas | J1, J2, E6 | Medio | | Pendiente |
+| Alta | Rehacer 8.2.6 comparando métodos de experimentación y concluir elección | K1 | Medio | | Pendiente |
+| Alta | Rediseñar Card 3 (métrica medible en ambos grupos + ética SO4) y separar Card 1 | E1, E2 | Medio | | Pendiente |
+| Alta | Añadir Plan de Ejecución en 8.3 (cronograma, responsables, reversión) | O2 | Medio | | Pendiente |
+| Alta | Alinear modelo de ingresos (1.2.2.2/2.1.1) con alcance técnico sin pagos | V1 | Medio | | Pendiente |
+| Alta | Sincerar 5.2.8 con métricas reales de GitHub y corregir trazabilidad de Sprint | X1, X2 | Medio | | Pendiente |
+| Alta | Agregar pruebas unitarias para módulos críticos Memberships y Claims | Y1 | Medio | | Pendiente |
+| Alta | Completar muestra de entrevistas de validación incluyendo app móvil (o sincerar alcance) | S1 | Alto | | Pendiente |
+| Media | Corregir título «Busnotify», ofuscar secreto TOTP y corregir bugs visuales UI | V2, W6, W4 | Bajo | | Pendiente |
+| Media | Unificar preguntas BLQ, rúbrica de Question Backlog y orden del backlog To-Be | D1, D2, E5, O1 | Bajo | | Pendiente |
+| Media | Completar Tracking Plan (experiment_id, variant, eventos 2FA/FAQ, Ley 29733) | M1, M2, M3 | Bajo | | Pendiente |
+| Media | Ajustar métricas primarias de Cards 2 y 4; evaluar ética de filtros edad/género | E3, E4, W2 | Bajo | | Pendiente |
+| Media | Resolver paridad de filtros Web/Móvil, tipado DDD y concurrencia en calificaciones | W3, W5 | Medio | | Pendiente |
+| Media | Sumar pruebas negativas/HTTP en móvil, registrar reviews de PR y monitoreo en prod | Y2, T1, U1 | Medio | | Pendiente |
+| Media | Limpiar entrevistas familiares/datos inconsistentes en Personas y actualizar bibliografía | V3, R1, S2, S3, P1, P2 | Medio | | Pendiente |
+| Baja | Pulido final: conteos vs. %, H0/H1, Gherkin, términos v3 en tests, lenguaje neutro e índice | A1, B1, C2, F1, N1, Q1, V4, Y3 | Bajo | | Pendiente |
+
+##### 8. Siguiente fase sugerida: auditoría técnica en vivo
+
+Dado que esta auditoría fue estrictamente documental, si el equipo o el docente desean validar la calidad real del sistema desplegado (Vercel, Render y GitHub), se recomienda ejecutar 3 verificaciones técnicas rápidas:
+
+| Frente de prueba en vivo | Qué verificar concretamente |
+|---|---|
+| 1. Seguridad de API (OWASP API Top 10) | Probar en Swagger/Render (/api/bookings, /api/messages, /api/memberships, /api/claims) si existen vulnerabilidades BOLA/IDOR (acceder o cancelar reservas/chats ajenos cambiando el ID) y confirmar que los roles client/worker reciban 403 en endpoints de administrador. |
+| 2. Higiene real de GitFlow y CI/CD | Contrastar en GitHub la existencia efectiva de ramas develop y release/*, el cumplimiento de Conventional Commits y verificar que un test roto bloquee realmente el merge en GitHub Actions (incluyendo el repo móvil). |
+| 3. Rendimiento y cold start en Render | Medir tiempos reales de respuesta de la API desplegada en Render (especialmente tras inactividad / cold start) y comprobar si la latencia distorsionaría métricas de UX como el tiempo de búsqueda y reserva de la Experiment Card 2. |
+
+
+### 6.4.2. Auditoría recibida
+
+#### Auditoría integral del Informe AV2 (cruzada con el Statement 1ASI0732) y funcionalidad de productos — Nurse Pulse
+
+- **Grupo auditado:** Nurse Pulse (NRC 9095 — *1ASI0732 Diseño de Experimentos de Ingeniería de Software*, Ciclo 2026-20, UPC).
+- **Documento auditado:** `upc-pre-202620-1asi0732-9095-hatunsolutions-report-AV2.md` (rama `Entrega/AV2-ParaAuditoria`, último commit: 12/11/2026).
+- **Documento de referencia:** Enunciado del Trabajo Final (1ASI0732, Ciclo 2026-20 — 53 páginas + Anexos A–F y Matriz GEES).
+- **Productos auditados:**
+  - **Plataforma Web:** https://application-web-nurse-pulse.vercel.app (Angular) + Backend RESTful API https://backend-nursepulse-qfct.onrender.com (Spring Boot — estado `/actuator/health`: `UP`).
+  - **Aplicación Móvil (AppMob):** repositorio `NursePulse/MultiPlatform-App-NursePulse` (Flutter) y release `v1.0.0+1-40` (`app-release.apk`, publicado el 05/10/2026).
+  - **Landing Page (solo fallos funcionales):** https://nursepulse.github.io/Landing-NursePulse/
+- **Criterio principal:** evaluación del cumplimiento de los requisitos del Statement del Trabajo Final, verificación de correcciones del informe y evaluación estrictamente funcional de los productos (sin considerar aspectos de diseño visual o estético).
+
+##### 1. Auditoría del Informe AV2 frente al Statement del Trabajo Final (Hito 3: AV2)
+
+| Sección / Requisito del Statement (ref. pág.) | Estado | Evidencia y brechas verificadas en `report-AV2.md` |
+|---|---|---|
+| Carátula y nomenclatura (págs. 4, 6) | Incumplido | La fecha de la carátula sigue en Septiembre de 2026 pese al ensamblaje del 12/11/2026. Inconsistencia de nombre de startup: el archivo dice `hatunsolutions`, la carátula `Nurse Pulse`, el Video About-the-Team `BrainSpark`, web/móvil `Care-Labs` y los anexos `PulseReport`. |
+| Registro de Versiones del Informe (págs. 11, 42) | Incumplido | Solo se registró AV1 (14/09/2026). Las filas de TB1, AV2 y TB2 están vacías. |
+| Project Report Collaboration Insights (pág. 11) | Incumplido | Solo contiene AV1 (un párrafo). Faltan TP1/TB1 y AV2, y no incluye capturas de los analíticos de colaboración y commits en GitHub. |
+| Contenido / Estructura de Partes I, II y III (págs. 6–9, 11) | Parcial | El informe usa una división distinta a la del Statement y omite `Part II: Verification, Validation & Pipeline` y `Part III: Experiment-Driven Lifecycle`. |
+| Student Outcome ABET SO4 (págs. 11–12, 42, Anexo A) | Incumplido | El formato cumple con el Anexo A, pero solo contiene entradas de AV1. |
+| Cap. II — 2.2.2 Registro de Entrevistas (pág. 14, Anexo C) | Incumplido | El Segmento 2 (Médicos) solo tiene 1 entrevista; las evidencias están dispersas entre SharePoint y YouTube. En 2.3.3 una imagen está rota (doble barra `//`). |
+| Cap. III — 3.2 User Stories y Spike Stories (pág. 17) | Incumplido | Incluye US-01 a US-39 y TS-01 a TS-10, pero 0 Spike Stories. |
+| Cap. IV — Product Design (págs. 19–21, 24–25) | Parcial | La imagen `assets/chapter-4/diseño.png` no existe en el repositorio. |
+| Cap. V — 5.2.4 Acuerdo SaaS / Ética (págs. 21, 35) | Incumplido | Ni la Web ni la AppMob incluyen enlace a Términos y Condiciones, y el modal de la Landing Page atribuye la titularidad legal a `BrainSpark`. |
+| Cap. V — 5.2.8 Team Collaboration Insights (pág. 32) | Parcial | Solo texto descriptivo; sin capturas de analíticos ni commits; el texto reconoce que los 21 PRs no tuvieron revisión. |
+| Cap. V — 5.3 Video About-the-Product (págs. 33–34, Anexo C) | Incumplido | Ambos enlaces vacíos, sin screenshot ni duración. |
+| Cap. VI — 6.3.2 Validation Interviews (pág. 33, Anexo C) | Incumplido | Solo 1 entrevista del Segmento 2 y sin enlace a video, timing ni duración. |
+| Cap. VI — 6.3.3 Evaluaciones según heurísticas (pág. 33, Anexo D) | Incumplido | Solo evalúa Usabilidad (0 de Inclusive Design y 0 de Information Architecture) y 3 de las 5 capturas están rotas. |
+| Cap. VI — 6.4 Auditoría de Experiencias de Usuario (pág. 43) | Pendiente de integrar | Exigida en el Hito 3: 6.4.1 Auditoría realizada y 6.4.2 Auditoría recibida. |
+| Cap. VII — DevOps Practices (págs. 9, 43) | Cumplido | Documenta CI, CD, Continuous Deployment y Continuous Monitoring. |
+| Cap. VIII — 8.1 y 8.2 Experiment Planning & Design (págs. 5, 22–24, 42–43) | Parcial | Brecha crítica en 8.2.5: 0 menciones a potencia estadística (80 %–95 %) y nivel de significancia (5 %). |
+| Cap. VIII — 8.3 Experimentation (págs. 3, 42–43) | Parcial (solo documental) | No existe implementación en código del Tracking Plan (8.2.8) ni de las historias TB-US en Web ni AppMob a la fecha de la auditoría. |
+| Internacionalización — Idioma por defecto (pág. 35) | Incumplido | Web, AppMob y Landing Page inician por defecto en español, cuando el Statement exige inglés. |
+| Conclusiones y Recomendaciones (pág. 33) | Desactualizado / Contradictorio | Contradice la sección 6.3.2 sobre las entrevistas realizadas. |
+| Video About-the-Team (pág. 34, Anexo C) | Incumplido | Campo vacío, sin pauta de secuencias ni screenshot; menciona a `BrainSpark` y un «Sprint 4» inexistente. |
+| Anexos y Anexo «Videos de Exposiciones» (págs. 4, 34) | Incumplido | Anexos sin letras, sin el Anexo obligatorio de Videos de Exposiciones, Backend apuntando a Railway en vez de Render y sin repositorio/APK de la AppMob. |
+| Anexo E — Terminología de Ingeniería de Software (págs. 54–55) | Incumplido (22 infracciones) | `requerimiento` (10), `metodología` (7), `apartado` (3), `aplicativo` (1) y `deployar` (1). |
+
+##### 2. Hallazgos funcionales de la Plataforma Web
+
+| ID | Módulo / Ruta | Fallo funcional verificado | Severidad |
+|---|---|---|---|
+| WEB-01 | `/forgot-password` | `POST /api/v1/authentication/forgot-password` retorna HTTP 500 porque el endpoint no existe en el backend. | Crítica |
+| WEB-02 | `/dashboard` | KPIs inconsistentes con los datos reales (pacientes monitoreados, alertas por severidad y módulos conectados). | Alta |
+| WEB-03 | `/reports` (Médico) | Sin persistencia ni recuperación de historial de reportes. | Alta |
+| WEB-04 | `/sign-up` | Mapeo erróneo de errores de validación y edad mínima `min="1"`. | Alta |
+| WEB-05 | `/patients` y `/vital-signs` | Validaciones incompletas en cliente y servidor; el backend no contrasta el responsable con el token JWT. | Alta |
+| WEB-06 | `/alerts` | Sin filtro de severidad Baja y cierre de alertas críticas sin confirmación ni justificación. | Alta |
+| WEB-07 | `/audit` | Sin búsqueda, filtros ni paginación, y fallo de ordenamiento. | Alta |
+| WEB-08 | i18n | Idioma por defecto español y traducción parcial (selects, badges, acciones de auditoría, enums crudos). | Alta |
+| WEB-09 | Tracking Plan (Cap. VIII) | Sin instrumentación de los eventos del Tracking Plan 8.2.8. | Alta |
+| WEB-10 | `/patients` (Médico) | Oculta «Nuevo paciente» a DOCTOR pero mantiene «Editar perfil» y «Dar de alta». | Media |
+| WEB-11 | `/sign-in`, rutas inválidas y footer | Contraseña enmascarada retenida tras logout, pantalla en blanco en rutas desconocidas y falta de enlace a Términos y Condiciones. | Media |
+
+##### 3. Hallazgos funcionales de la Aplicación Móvil (AppMob)
+
+| ID | Módulo / Archivo | Fallo o brecha funcional verificada | Severidad |
+|---|---|---|---|
+| MOB-01 | Autenticación | Ausencia total de recuperación de contraseña. | Crítica |
+| MOB-02 | i18n | Idioma por defecto español y sin selector de idioma antes del login. | Alta |
+| MOB-03 | Tracking Plan (Cap. VIII) | Sin instrumentación del Mobile Tracking Plan ni historias TB-US. | Alta |
+| MOB-04 | Lógica clínica | El riesgo clínico y las alertas automáticas se calculan en el cliente. | Alta |
+| MOB-05 | Distribución | Sin Firebase App Distribution para la validación, sin build iOS y sin enlace a Términos y Condiciones. | Media |
+
+##### 4. Fallos funcionales de la Landing Page
+
+| ID | Fallo | Severidad |
+|---|---|---|
+| LAND-01 | Enlaces divididos a dos aplicaciones web distintas («Probar Demo» vs. botones de planes). | Crítica |
+| LAND-02 | Planes y precios de la Landing (Basic/Standard/Premium) distintos de los de `/subscriptions` (Essential/Professional/Enterprise). | Alta |
+| LAND-03 | `download.html` sin i18n y anunciando iOS/App Store/Google Play cuando solo entrega un APK. | Alta |
+| LAND-04 | Idioma por defecto español y Términos atribuidos a `BrainSpark`. | Alta |
+
+##### 5. Respuesta del equipo y estado de atención
+
+Estado verificado en los repositorios al 1 de diciembre de 2026. «En PR» significa que el cambio está implementado y probado, pero aún no integrado ni desplegado.
+
+| Hallazgo | Estado | Evidencia |
+|---|---|---|
+| WEB-01 | Corregido y desplegado | Backend PR #16 (forgot/reset password) fusionado en `deploy/render-docker`; el endpoint aparece en la API desplegada. |
+| WEB-05 (responsable desde el token) | Corregido y desplegado | Backend PR #16 y #17: el actor se toma del usuario autenticado. Las validaciones de formulario están en el Frontend PR #7 (en PR). |
+| WEB-06 (confirmación de cierre) | Corregido y desplegado | Frontend PR #6 (diálogo con motivo obligatorio) y Backend PR #17, fusionados y desplegados. El filtro de severidad Baja está en el Frontend PR #7 (en PR). |
+| WEB-02, WEB-04, WEB-07, WEB-08, WEB-09 | En PR | Frontend PR #7 (`fix/audit-high-severity-defects`). |
+| WEB-10 | En PR (parcial) | Frontend PR #7 unifica la visibilidad de módulos según el rol real. El backend permite a DOCTOR editar pacientes (PUT), por lo que «Editar perfil» y «Dar de alta» se mantienen. |
+| WEB-11 | En PR (parcial) | Enlace a Términos y Condiciones en el Frontend PR #7. La contraseña tras logout y la pantalla en blanco no se reprodujeron en la versión revisada. |
+| WEB-03 | Pendiente | — |
+| MOB-01 | Pendiente de verificar | Existe la rama `feature/forgot-password-flow` en el repositorio móvil, sin PR. |
+| MOB-02, MOB-03, MOB-04 | En PR | Mobile PR #23 (`fix/audit-high-severity-defects`); MOB-04 depende del Backend PR #18. |
+| MOB-05 | En PR (parcial) | Enlace a Términos en el Mobile PR #23. Sin Firebase App Distribution ni build iOS. |
+| LAND-01 | Corregido | Commit `44f4deb` en `main` de la Landing Page (enlace de demo y marca unificados). |
+| LAND-04 | En PR (parcial) | Idioma inglés por defecto en el Landing PR #2. |
+| LAND-02, LAND-03 | Pendiente | — |
+| Hallazgos del informe (sección 1) | Pendiente | Se atenderán en la versión TB2 del informe; esta sección integra 6.4 (auditoría realizada y recibida). |
+
 
 # Capítulo VII: DevOps Practices
 
