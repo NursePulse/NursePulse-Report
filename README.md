@@ -2330,3 +2330,201 @@ El `nurse_id` persistido coincide con el id del usuario autenticado por su token
 ### 8.3.3.6. Team Collaboration Insights
 
 **Pendiente.** Esta subsección requiere evidencia real de coordinación del equipo durante el sprint (capturas de una reunión, un canal de chat o un tablero compartido). No se incluye contenido aquí porque esa evidencia no existe todavía; debe ser aportada por el equipo antes de completar esta sección.
+
+## 8.4. Experiment Aftermath & Analysis
+
+Esta sección interpreta la evidencia disponible al cierre del ciclo documentado. Se distingue entre **validación cualitativa con participantes**, **verificación técnica del software** y **validación cuantitativa de hipótesis**. Son niveles de evidencia diferentes y no deben presentarse como equivalentes.
+
+En particular, una prueba automatizada aprobada demuestra que el comportamiento programado cumple los casos cubiertos por esa prueba; una ejecución manual demuestra que un flujo pudo completarse en el entorno observado; una entrevista aporta percepciones y hallazgos cualitativos; y una comparación A/B con datos registrados permite estimar si se alcanzaron los umbrales cuantitativos. La evidencia disponible no permite afirmar que las ocho hipótesis hayan sido confirmadas.
+
+### 8.4.1. Analysis and Interpretation of Results
+
+#### Evidencia cualitativa de las Validation Interviews
+
+El Capítulo VI, sección 6.3.2, documenta cuatro entrevistas de validación. Los hallazgos siguientes se interpretan como señales cualitativas de utilidad, fricción y oportunidades de mejora; no como resultados de una comparación experimental controlada.
+
+| Sesión documentada | Perfil consignado en el informe | Hallazgos relevantes | Interpretación y límite |
+|---|---|---|---|
+| Entrevista 1 | El encabezado la clasifica como enfermero asistencial; el perfil narrativo describe al participante como médico. | Valoración positiva del diseño y la centralización; solicitud de observaciones en signos vitales; menciona autenticación institucional, 2FA, protección de datos sensibles y un precio piloto accesible. | Aporta observaciones sobre propuesta de valor, registro y requisitos de adopción. El rol profesional es inconsistente dentro del propio registro y debe verificarse antes de segmentar los resultados. |
+| Entrevista 2 | Enfermero de hospitalización, con cinco años de experiencia según el registro. | Registró un conjunto de signos vitales en menos de 20 segundos en el prototipo móvil; valoró la actualización de datos y la captura junto a la cama. Solicitó feedback háptico y accesos rápidos. Comparó la solución con una rutina que, según su relato, requiere 30–45 minutos por turno para transcribir notas. | Señal cualitativa favorable para el uso móvil. El tiempo de menos de 20 segundos corresponde a una tarea observada en una sesión; los 30–45 minutos son un dato autorreportado de su rutina. No constituyen una comparación A/B pareada. |
+| Entrevista 3 | Interna de enfermería de último año, con experiencia en hospitalización según el registro. | Valoró la estructura SBAR y la priorización visual de alertas; sugirió autocompletar antecedentes y añadir información sobre medicación. Identificó problemas de feedback al guardar signos vitales (espera de uno o dos segundos sin confirmación), uso con guantes y conectividad Wi-Fi. | Sustenta cualitativamente TB-US-01, TB-US-04 y la necesidad de revisar la experiencia de alertas. No aporta tasas de omisión, tiempos comparativos ni porcentajes de acierto. |
+| Entrevista 4 | Médico general con experiencia en hospitalización y seguimiento cardiovascular; no está identificado como médico especialista. | Localizó la última presión arterial y la última alerta en menos de ocho segundos en la vista web. Indicó que su rutina habitual puede requerir entre cinco y diez minutos por la dispersión de registros. Solicitó tendencias hemodinámicas y correlación con medicación administrada. | Señal favorable para la consulta integrada. El tiempo de rutina es autorreportado y no se midió una condición de control equivalente; por tanto, no demuestra la reducción del 30 % de H-03. |
+
+**Limitaciones de la muestra y del registro.**
+
+- Se documentan cuatro sesiones. El tamaño y la selección de participantes permiten identificar problemas de usabilidad, pero no estimar con precisión porcentajes generalizables.
+- El registro de la Entrevista 1 contiene una discrepancia entre el cargo del encabezado y la descripción del perfil. El equipo debe verificar el rol antes de clasificar esa respuesta como evidencia de enfermería o medicina.
+- La Entrevista 4 corresponde a un médico general, no a un médico especialista cardiovascular. Sus observaciones son pertinentes, pero no representan por sí solas al segmento de especialistas definido en las hipótesis.
+- No se documentan entrevistas con representantes institucionales que permitan comprobar el umbral de tres instituciones interesadas de H-08.
+- Las entrevistas no constituyen una comparación A/B con condiciones, orden, muestra y métricas controladas. Los tiempos reportados no deben combinarse como si procedieran de un mismo protocolo.
+
+#### Interpretación por hipótesis
+
+| Hipótesis | Evidencia disponible | Interpretación al cierre del ciclo | Estado |
+|---|---|---|---|
+| **H-01 — SBAR** | La Entrevista 3 valoró la estructura SBAR y propuso autocompletar antecedentes y añadir información de medicación. TB-US-01 y TB-US-02 tienen evidencia funcional en web. | Existe apoyo cualitativo para la necesidad de estructurar el traspaso y reducir redigitación. No hay checklist A/B, tasa de omisión por traspaso ni comparación frente a texto libre. | **No confirmada cuantitativamente.** |
+| **H-02 — Signos vitales** | La Entrevista 2 completó una tarea móvil en menos de 20 segundos; las Entrevistas 1 y 3 señalaron la necesidad de observaciones y feedback. | Las sesiones aportan señales sobre rapidez y fricciones. No se dispone de denominador de registros, tasa de corrección al primer intento ni porcentaje de campos esenciales omitidos. | **No confirmada cuantitativamente.** |
+| **H-03 — Evolución clínica** | En la Entrevista 4 se localizaron dos datos en menos de ocho segundos; el participante reportó que su rutina habitual puede tomar entre cinco y diez minutos. | El resultado es prometedor como observación de una tarea, pero no existe una condición de control medida con el mismo usuario y datos equivalentes. También se identificó la falta de tendencias y de información farmacológica integrada. | **Señal cualitativa favorable; hipótesis no confirmada.** |
+| **H-04 — Trazabilidad** | La Entrevista 3 valoró la presencia de usuario, fecha y hora. TB-US-08 incorpora atribución del actor desde la autenticación y pruebas técnicas en PR. | La verificación técnica de atribución es distinta de la capacidad de un coordinador para responder preguntas de auditoría. No hay cuestionarios ni cálculo de TAR. | **Verificación técnica parcial; M-04 pendiente.** |
+| **H-05 — Alertas** | En la Entrevista 3 se identificó primero la alerta roja por su jerarquía visual. TB-US-07 implementa confirmación y justificación para el cierre, con pruebas locales. | La observación apoya la utilidad de señales visuales, pero no mide tiempo ni tasa de acierto frente a una lista plana. El cierre seguro de alertas no valida directamente la hipótesis de priorización. | **No confirmada cuantitativamente.** |
+| **H-06 — Aplicación móvil** | La Entrevista 2 completó el registro de signos vitales en menos de 20 segundos; la Entrevista 3 consideró útil el registro junto a la cama e identificó problemas de feedback, guantes y conectividad. | Existe aceptación cualitativa del uso móvil, pero no se compararon las mismas tareas en móvil y web ni se midieron finalización, errores y ahorro de tiempo pareados. | **No confirmada cuantitativamente.** |
+| **H-07 — Landing Page** | La Entrevista 1 valoró la propuesta y el diseño de la Landing Page. | La percepción positiva no equivale a medir comprensión correcta y localización del CTA con sus denominadores. No se documentan las tasas VPCR requeridas. | **Evidencia cualitativa limitada; M-07 pendiente.** |
+| **H-08 — Adopción institucional** | La Entrevista 1 menciona requisitos de seguridad y un posible precio piloto, pero el perfil del participante presenta una inconsistencia de rol y no se identifica como representante institucional. | No hay una muestra de representantes institucionales ni evidencia de tres instituciones interesadas. | **Pendiente de validación institucional.** |
+
+#### Verificación técnica de las historias To-Be
+
+| Historia | Evidencia documentada | Alcance de lo que sí se puede concluir | Lo que todavía no se puede afirmar |
+|---|---|---|---|
+| **TB-US-01** | Autocompletado manualmente verificado en navegador; captura de campo y leyenda. La suite existente de Vitest reportó 50 pruebas aprobadas. | El comportamiento descrito pudo ejecutarse en el entorno local y no se reportaron regresiones en la suite existente. | No hay prueba unitaria dedicada a `onPatientChange`, ni medición de tiempo o exactitud A/B. |
+| **TB-US-02** | Insignias de campos pendientes, aviso de completitud y botón deshabilitado; verificación manual. | La interfaz refleja la regla de completitud que ya utiliza el formulario para bloquear el guardado. | No demuestra que el contenido ingresado sea clínicamente correcto ni que se reduzcan las omisiones frente a texto libre. |
+| **TB-US-07** | Backend PR #17 y Frontend PR #6 fusionados y desplegados en producción (30/11/2026): 140/140 y 74/74 pruebas, respectivamente. TC-07-01 a TC-07-03 se ejecutaron en local con datos sintéticos. | El flujo de confirmación, cancelación, autorización y auditoría tiene cobertura automatizada, verificación E2E local y despliegue confirmado en producción. | No se ha demostrado el comportamiento en producción con cuentas reales ni la tasa de cierres accidentales con participantes. Falta la prueba funcional en producción. |
+| **TB-US-08** | Backend PR #16 (121 pruebas) y PR #17 (140/140) fusionados y desplegados en Render (30/11/2026). Se documentan TC-08-01 a TC-08-03 en local y una consulta SQL que comprueba la atribución del actor autenticado. | Hay evidencia técnica de que el servidor obtiene el actor desde la sesión, de que los casos de seguridad cubiertos pasan en el entorno de pruebas y de que el cambio ya está desplegado en producción. | No hay cálculo de TAR con coordinadores ni prueba funcional en producción con cuentas sintéticas. |
+
+**Herramientas de medición.** El Tracking Plan de 8.2.8 indica que Microsoft Clarity y Firebase Analytics todavía no están instalados y que el cuestionario SUS no se ha aplicado. Lighthouse y Grafana Cloud sí están documentados en los capítulos VI y VII, pero miden calidad web e infraestructura, respectivamente; no sustituyen los datos de tareas ni las métricas de comportamiento de H-01 a H-08.
+
+**Nota de consistencia documental.** El documento de conclusiones disponible en la rama `docs/Conclusions` describe las entrevistas como centradas principalmente en la Landing Page y Swagger, y asigna a la Landing Page una numeración de hipótesis distinta. En cambio, el registro detallado de la sección 6.3.2 del Capítulo VI contiene cuatro sesiones con tareas de signos vitales, SBAR, alertas, consulta clínica y Landing Page, mientras que este Capítulo VIII identifica la Landing Page como H-07. Para esta interpretación se ha utilizado el registro detallado de entrevistas del Capítulo VI y la numeración H-01 a H-08 de este capítulo. **El equipo debe reconciliar la sección de conclusiones antes de la entrega final**, sin eliminar ni inventar sesiones.
+
+**Conclusión del análisis.** La evidencia actual respalda que las funcionalidades To-Be responden a problemas observados por los participantes y que algunas mejoras tienen verificación técnica local. Sin embargo, no se dispone de datos A/B, registros crudos de tareas, resultados SUS ni mediciones de las métricas de dominio suficientes para confirmar estadísticamente las hipótesis. Por ello, los resultados se clasifican como señales cualitativas o verificaciones técnicas parciales, y las hipótesis permanecen abiertas hasta ejecutar los protocolos definidos.
+
+### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+No se modifican los puntajes numéricos originales del Question Backlog de 8.1.4 porque no existe un conjunto completo de datos comparables que permita recalcular confianza, riesgo, impacto e interés de forma reproducible. En lugar de inventar nuevas puntuaciones, se añade un estado de evidencia y una acción siguiente. La prioridad original se conserva como referencia hasta completar la siguiente ronda experimental.
+
+| Prioridad original | Pregunta resumida | Evidencia nueva disponible | Estado de evidencia | Acción siguiente |
+|---:|---|---|---|---|
+| 1 | ¿SBAR reduce omisiones frente al mensaje libre? | Entrevista 3; TB-US-01 y TB-US-02 implementadas en web. | Apoyo cualitativo y funcional; sin A/B. | Ejecutar EC-02 con checklist y registrar omisiones por traspaso. |
+| 2 | ¿Qué campos SBAR son indispensables? | Sugerencias de la Entrevista 3 sobre antecedentes y medicación. | Exploratoria; falta codificación sistemática. | Completar EC-EX-01 con más participantes y codificación temática. |
+| 3 | ¿Puede reconstruirse quién hizo qué y cuándo? | TB-US-08 en PR; pruebas de backend y verificación local. | Verificación técnica parcial; sin TAR. | Integrar y desplegar los PR compatibles; aplicar cuestionario a coordinadores. |
+| 4 | ¿La vista integrada reduce el tiempo de consulta? | Entrevista 4: tarea completada en menos de ocho segundos; necesidad de tendencias y medicación. | Señal cualitativa; sin control pareado. | Implementar TB-US-05 y ejecutar EC-05 con tareas equivalentes A/B. |
+| 5 | ¿Se registran correctamente los signos vitales? | Entrevista 2: tarea móvil en menos de 20 segundos; observaciones en Entrevistas 1 y 3. | Señal cualitativa; sin VCR. | Implementar TB-US-03 y ejecutar EC-03 con hoja de respuestas. |
+| 6 | ¿Cuál es la línea base de consulta médica? | Entrevista 4 reporta cinco a diez minutos en su rutina habitual. | Autorreporte de un participante; no es línea base medida. | Cronometrar una condición de control con el mismo guion de EC-05. |
+| 7 | ¿La jerarquía visual mejora el reconocimiento de alertas? | Entrevista 3 seleccionó primero la alerta roja; TB-US-07 aborda el cierre seguro. | Señal cualitativa; sin PART ni comparación de listas. | Implementar TB-US-06 y ejecutar EC-06; mantener EC-07 como prueba de seguridad separada. |
+| 8 | ¿Las instituciones entienden el alcance complementario? | No hay entrevistas verificadas con representantes institucionales. | Sin evidencia institucional suficiente. | Ejecutar EC-12 con representantes de instituciones distintas. |
+| 9 | ¿Qué nivel de auditoría esperan las instituciones? | No hay datos directos de responsables de auditoría institucional. | Pendiente. | Incorporar preguntas específicas en entrevistas de EC-12. |
+| 10 | ¿La aplicación móvil es más eficiente que la web? | Comentarios favorables de Entrevistas 2 y 3; TB-US-04 pendiente. | Señal cualitativa; sin comparación pareada. | Implementar feedback de guardado y ejecutar EC-04. |
+| 11 | ¿Qué proporción de tareas ocurre junto al paciente? | Entrevistas 2 y 3 describen el uso móvil al lado de la cama. | Evidencia cualitativa, sin proporción medida. | Registrar contexto y ubicación de tareas en EC-04. |
+| 12 | ¿Los médicos adoptarán un paso adicional de registro? | Entrevista 4 aporta observaciones de consulta, no una evaluación de adopción de registro. | Pendiente. | Incluir una tarea y preguntas de fricción en la siguiente validación médica. |
+| 13 | ¿Los visitantes entienden la Landing Page y localizan el CTA? | Entrevista 1 valoró la propuesta visual. | Evidencia cualitativa; sin VPCR ni CTA rate. | Ejecutar EC-11 con rúbrica de comprensión y localización. |
+| 14 | ¿Los usuarios desean notificaciones push? | No se documenta una evaluación específica de push en las entrevistas. | Sin evidencia. | Mantener en backlog de exploración y realizar entrevistas antes de desarrollar. |
+| 15 | ¿Qué objeciones institucionales existen sobre seguridad, interoperabilidad y costo? | Entrevista 1 menciona 2FA, datos sensibles y precio piloto; perfil por verificar. | Señal preliminar, no institucional. | Validar con representantes institucionales y documentar objeciones por entidad. |
+
+#### Secuencia de trabajo recomendada para el siguiente ciclo
+
+1. **Cerrar la brecha de prueba funcional en producción:** Backend PR #16, Backend PR #17 y Frontend PR #6 ya están fusionados y desplegados (30/11/2026); falta repetir las pruebas de atención, cierre y auditoría con cuentas sintéticas verificadas por correo en el entorno de producción.
+2. **Habilitar medición reproducible:** implementar TB-US-10 y definir el registro de eventos con datos sintéticos, identificadores seudónimos, control de acceso y revisión de privacidad.
+3. **Completar la validación SBAR:** ejecutar EC-02 y EC-EX-01, ya que SBAR es un diferenciador central y TB-US-01/02 ya cuentan con evidencia funcional.
+4. **Completar signos vitales y móvil:** implementar TB-US-03 y TB-US-04; medir exactitud, omisiones, errores, reintentos y tiempos con el mismo guion en ambas plataformas.
+5. **Validar consulta y alertas:** desarrollar TB-US-05 y TB-US-06; comparar tiempo y exactitud con condiciones equivalentes. Mantener la prueba de cierre seguro EC-07 separada de la prueba de priorización EC-06.
+6. **Validar propuesta y adopción:** ejecutar EC-11 y EC-12 con visitantes y representantes institucionales claramente identificados.
+
+Los puntajes originales se revisarán después de completar estas actividades y conservar los registros crudos, denominadores, fechas, condiciones y responsables de evaluación.
+
+## 8.5. Continuous Learning
+
+El aprendizaje continuo de NursePulse debe convertir la evidencia de entrevistas, pruebas técnicas y experimentos en decisiones verificables de producto. El proceso no termina al implementar una historia: cada resultado debe alimentar el Question Backlog, el Product Backlog y la planificación del siguiente ciclo.
+
+### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+#### Flujo de intercambio de aprendizajes
+
+| Etapa | Actividad | Artefacto que debe conservarse | Uso posterior |
+|---|---|---|---|
+| 1. Recolección | Reunir capturas, registros de tareas, resultados de pruebas, observaciones y comentarios anonimizados. | Carpeta de evidencias por EC y registro de ejecución. | Asegurar que cada hallazgo tenga una fuente verificable. |
+| 2. Síntesis | Separar hallazgos cualitativos, resultados cuantitativos y verificación técnica. | Resumen de hallazgos con fecha, muestra, condición y limitaciones. | Evitar que una captura o una opinión se interprete como resultado estadístico. |
+| 3. Shareback | Presentar los hallazgos al equipo y revisar discrepancias, riesgos y oportunidades. | Agenda, lista de asistentes, capturas de la sesión y acta de decisiones. | Construir una interpretación compartida. |
+| 4. Decisión | Decidir si una historia se mantiene, modifica, prioriza o descarta. | Decision log con justificación y responsable. | Vincular el aprendizaje con una acción concreta. |
+| 5. Actualización | Actualizar Question Backlog, Product Backlog, historias y criterios de aceptación. | Backlog actualizado y enlaces a issues/PRs. | Mantener la trazabilidad entre evidencia y desarrollo. |
+| 6. Seguimiento | Revisar si el cambio implementado resolvió el problema y qué nueva pregunta aparece. | Registro de seguimiento para el siguiente ciclo. | Mantener el proceso iterativo de aprendizaje. |
+
+#### Canales de colaboración documentados
+
+El Capítulo V, sección 5.2.8, describe el uso de Jira Software para el seguimiento de tareas, GitHub para integración de código mediante ramas y Pull Requests, Google Docs/Drive para documentación colaborativa y coordinaciones periódicas del equipo. También se documenta la revisión cruzada de cambios entre los responsables de frontend y backend.
+
+Estas herramientas constituyen canales disponibles para organizar una sesión de *shareback*. Sin embargo, la documentación consultada **no contiene un acta, captura o registro específico de una sesión formal de intercambio de aprendizajes del ciclo To-Be**. Por ello, no se afirma que dicha sesión ya se haya realizado.
+
+#### Evidencias pendientes para cerrar esta subsección
+
+- Fecha y objetivo de la sesión de shareback.
+- Participantes o roles presentes.
+- Resumen de los hallazgos presentados, vinculados a sus EC.
+- Decisiones adoptadas y justificación basada en evidencia.
+- Captura de la reunión, tablero o documento colaborativo.
+- Enlaces a los cambios resultantes en el Question Backlog y Product Backlog.
+
+**Estado:** flujo de aprendizaje documentado; evidencia de una sesión formal de shareback pendiente de incorporación por el equipo.
+
+## 8.6. To-Be Software Platform Pre-launch
+
+Esta sección reúne los elementos de comunicación y síntesis que deben estar disponibles antes de presentar la siguiente versión de NursePulse. Se distingue entre materiales existentes, propuestas de contenido y entregables que aún necesitan publicación o validación.
+
+### 8.6.1. About-the-Product Intro Video
+
+El Capítulo V, sección 5.3, describe el objetivo del video *About the Product*: presentar el propósito de NursePulse, sus funcionalidades principales y su valor en el registro y consulta de información clínica. Sin embargo, los campos destinados a los enlaces de YouTube y Microsoft SharePoint se encuentran vacíos en el documento fuente. Por tanto, no existe un enlace verificable que pueda incorporarse en esta versión del informe.
+
+#### Estructura propuesta para el video de presentación
+
+| Secuencia | Contenido que debe mostrarse | Mensaje principal |
+|---|---|---|
+| 1. Problema | Fragmentación de registros, traspasos no estructurados y dificultad para consultar la evolución del paciente. | La información clínica debe poder consultarse de forma organizada y trazable. |
+| 2. Presentación del producto | Nombre, propósito y alcance de NursePulse. | NursePulse es una plataforma de apoyo a los procesos de enfermería y seguimiento clínico. |
+| 3. Aplicación web | Inicio de sesión, pacientes, signos vitales, eventos, SBAR, alertas y auditoría, utilizando datos sintéticos. | La aplicación web centraliza flujos de registro y consulta. |
+| 4. Aplicación móvil | Registro de signos vitales y consulta desde un dispositivo móvil de prueba. | El acceso móvil permite realizar determinadas tareas cerca del paciente, sujeto a las condiciones de conectividad e infraestructura institucional. |
+| 5. Trazabilidad y seguridad | Identidad del usuario autenticado, historial y operaciones auditables. | Las acciones deben quedar atribuidas a usuarios autorizados. |
+| 6. Alcance y cierre | Explicación de que NursePulse complementa, y no reemplaza por sí sola, un HIS/EHR institucional. | La evaluación institucional debe considerar interoperabilidad, seguridad y condiciones de despliegue. |
+
+**Criterios antes de publicar el video:**
+
+1. Utilizar únicamente cuentas, pacientes y datos sintéticos.
+2. Ocultar credenciales, tokens, direcciones privadas y datos personales.
+3. Mostrar solo funcionalidades que estén realmente integradas y disponibles en el entorno de demostración.
+4. No afirmar que se han reducido errores clínicos, tiempos operativos o eventos adversos si esos resultados no han sido medidos.
+5. Publicar el video en un canal accesible para el docente y registrar el enlace final.
+
+**Estado:** guion de contenido propuesto; grabación, publicación y enlace verificable pendientes.
+
+### 8.6.2. Resumen usando Gees Framework
+
+El material del proyecto consultado solicita un resumen mediante el *Gees Framework*, pero no incluye la definición de sus dimensiones, preguntas o criterios de evaluación. Para evitar atribuir al framework una estructura no verificada, se presenta a continuación un resumen ejecutivo provisional del producto. La correspondencia final con cada dimensión de GEES deberá completarse cuando el equipo disponga de la rúbrica o indicación exacta del curso.
+
+#### Resumen ejecutivo provisional de NursePulse
+
+**Producto y necesidad**
+
+NursePulse es una plataforma digital orientada a apoyar procesos de enfermería y seguimiento clínico en instituciones de salud. Busca organizar la comunicación de cambios de turno mediante SBAR, facilitar el registro y consulta de signos vitales y eventos clínicos, presentar alertas y mantener trazabilidad de las acciones realizadas por usuarios autorizados.
+
+**Usuarios y actores**
+
+- **Usuarios principales:** profesionales de enfermería y jefes o coordinadores de enfermería.
+- **Actores complementarios:** médicos y administradores con permisos definidos.
+- **Cliente institucional previsto:** clínicas privadas y centros de salud que evalúen una herramienta complementaria para sus procesos operativos.
+
+**Solución y capacidades documentadas**
+
+- Aplicación web desarrollada con Angular.
+- Aplicación móvil desarrollada con Flutter.
+- Backend RESTful desarrollado con Spring Boot.
+- Registro y consulta de pacientes, signos vitales y eventos clínicos.
+- Traspasos de turno estructurados mediante SBAR.
+- Alertas clínicas y gestión de estados.
+- Historial de auditoría y atribución de acciones.
+- Landing Page y documentación de servicios mediante Swagger/OpenAPI.
+
+**Propuesta de valor**
+
+NursePulse busca reducir la fragmentación de información operativa, apoyar la estandarización de los traspasos y facilitar la consulta de registros recientes. Su propuesta es complementar los sistemas hospitalarios existentes, no sustituir un HIS/EHR completo. La interoperabilidad con el sistema institucional debe evaluarse antes de cualquier adopción real.
+
+**Evidencia disponible y límites**
+
+El Capítulo VI documenta suites automatizadas de backend, frontend y aplicación móvil, además de entrevistas de validación y una evaluación heurística. El Capítulo VII describe CI/CD, despliegue y monitoreo de infraestructura. En el ciclo To-Be de este capítulo se documentan mejoras SBAR con verificación manual y cambios de trazabilidad/cierre seguro con pruebas automatizadas y validación local.
+
+Estas evidencias no demuestran por sí solas efectividad clínica, reducción de eventos adversos, cumplimiento de umbrales A/B ni adopción institucional. Para sustentar esas afirmaciones se requieren estudios con participantes adecuados, condiciones comparables, datos registrados y validación de seguridad e interoperabilidad.
+
+**Riesgos y próximos pasos**
+
+- Integrar y desplegar los cambios de trazabilidad y cierre seguro que continúan en Pull Requests.
+- Completar la instrumentación de eventos y la medición de métricas.
+- Ejecutar los experimentos pendientes con datos sintéticos y participantes identificados por rol.
+- Validar seguridad, privacidad, interoperabilidad y condiciones de adopción con instituciones de salud.
+- Confirmar la rúbrica GEES del curso y reorganizar este resumen según sus dimensiones oficiales.
+
+**Estado:** resumen ejecutivo provisional elaborado a partir de la documentación del proyecto; mapeo formal al *Gees Framework* pendiente de la definición oficial utilizada en el curso.
