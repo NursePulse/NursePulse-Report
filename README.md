@@ -2419,6 +2419,14 @@ No se modifican los puntajes numéricos originales del Question Backlog de 8.1.4
 
 Los puntajes originales se revisarán después de completar estas actividades y conservar los registros crudos, denominadores, fechas, condiciones y responsables de evaluación.
 
+### 8.4.3. Demostración metodológica del pipeline estadístico (datos simulados)
+
+> **Esta subsección no contiene resultados reales.** El equipo probó una herramienta de analítica de experimentos que calcula automáticamente pruebas de hipótesis (t pareada, Wilcoxon, intervalos de confianza, tamaño del efecto) a partir de una plantilla (`NursePulse_Experiment_Evidence_Tracker_working.xlsx`, pestaña "Participant Data"). Como esa plantilla todavía no tiene ninguna sesión real importada, la herramienta generó un reporte completo con `source = simulation`: números de contraste inventados, no mediciones de NursePulse.
+
+Se documenta aquí únicamente como evidencia de que el pipeline de análisis funciona correctamente (incluida su parte honesta: la tabla de trazabilidad de implementación que compara contra los repositorios reales, la única parte no simulada del reporte) — **ningún veredicto de H-01 a H-08 de esta subsección debe citarse como hipótesis confirmada o refutada.** Esa conclusión real sigue siendo la de 8.4.1 y 8.4.2: evidencia cualitativa y verificación técnica, sin datos cuantitativos de participantes todavía.
+
+Reporte completo, con las seis figuras y la tabla estadística simulada completa: [`evidence/EC-stats-methodology-demo-simulated.md`](evidence/EC-stats-methodology-demo-simulated.md).
+
 ## 8.5. Continuous Learning
 
 El aprendizaje continuo de NursePulse debe convertir la evidencia de entrevistas, pruebas técnicas y experimentos en decisiones verificables de producto. El proceso no termina al implementar una historia: cada resultado debe alimentar el Question Backlog, el Product Backlog y la planificación del siguiente ciclo.
